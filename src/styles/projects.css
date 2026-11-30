@@ -1,0 +1,59 @@
+.MainProjectDiv
+{
+    width: min(1400px, 100% - 2rem);
+    margin-inline: auto;
+    margin-top: clamp(40px, 10vw, 120px);
+    display: flex;
+    flex-direction: column;
+}
+
+.MainProjectsTitleDiv
+{
+    display: flex;
+    flex: auto;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    padding: 3px;
+    padding-bottom: 10px;
+    border-bottom: solid 1px var(--pc-border);
+}
+.MainProjectsTitleDiv svg
+{
+    display: inline-block;
+    height: 28px;
+    width: 28px;
+    color: var(--accent);
+}
+.MainProjectsTitleDiv span
+{
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 28px;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.allProjectsDiv
+{
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0.75rem;
+}
+
+@media (max-width: 1200px)
+{
+    .allProjectsDiv
+    {
+        grid-template-columns: auto auto
+    }
+}
+
+@media (max-width: 800px)
+{
+    .allProjectsDiv
+    {
+        grid-template-columns: auto
+    }
+}

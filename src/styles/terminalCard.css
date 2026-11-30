@@ -1,0 +1,77 @@
+.TerminalCard
+{
+    background-color: var(--pc-terminal);
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    border: solid 1px var(--pc-border);
+    box-shadow: 0px 3px 10px #131318;
+    padding: 3px;
+}
+
+.TerminalHeader
+{
+    padding: 10px;
+    border-bottom: solid 1px var(--pc-border);
+    display: flex;
+    justify-content: space-between;
+}
+.TerminalHeaderLeft
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.TerminalHeader svg
+{
+    color: var(--muted);
+    height: 20px;
+    width: 20px;
+}
+.TerminalHeaderContent
+{
+    color: var(--muted);
+    font-family: 'Iosevka', monospace;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+
+.TerminalTopRight
+{
+    display: flex;
+    flex: 1;
+    flex-direction:row;
+    justify-content: right;
+    align-items: center;
+}
+.roundedButton1
+{
+    padding: 5px;
+    background-color: #50D764;
+    width: 8px;
+    height: 8px;
+    border-radius: 100%;
+}
+.roundedButton2
+{
+    margin-left: 8px;
+    padding: 5px;
+    background-color: #FECC06;
+    width: 8px;
+    height: 8px;
+    border-radius: 100%;
+}
+.roundedButton3
+{
+    margin-left: 8px;
+    padding: 5px;
+    background-color: #F74133;
+    width: 8px;
+    height: 8px;
+    border-radius: 100%;
+}

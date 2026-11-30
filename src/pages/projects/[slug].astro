@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from "astro";
+//this page is a part of astro, it loads in all of the .mdx files
+//that describe all of the projects into here where they fill in the
+//[slug] and make the actual path: /projects/[projectname]
+
+import { getCollection, render } from "astro:content";
+import Standard from "../../layouts/Standard.astro";
+import { property } from "astro:schema";
+
+//used by astro at buildtime to list the pages to generate, it makes each new page of 
+//the below content where the slug is the value, really cool actually
+export async function getStaticPaths()
+{
+    const projects = await getCollection("projects");
+
+    return projects.map((project) => ({
+        params: {slug: project.id},
+        props: {project},
+    }));
+}
+
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, description, tags, repo } = project.data;
+---
+
+
+<Standard>
+
+    <div>
+        {description}
+
+        <!--This renders everything in the markdown file -->
+        <Content />
+    </div>
+
+</Standard>
+

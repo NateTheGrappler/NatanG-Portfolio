@@ -1,21 +1,98 @@
 ---
 import Standard from "../layouts/Standard.astro"
+import TerminalCard  from "../components/terminalCard.astro";
+import "../styles/about.css";
 ---
 
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
+<Standard>
 	
-	<Standard>
-		
+<div class="TerminalsGrid">
 
+    <!--About me with photo and description -->
+    <TerminalCard class="aboutTerminal" headerContent="touch about.md nvim ~/portfolio/about.md">
+        <div class="aboutTerminalDiv">
+            <img class="aboutMeImg" src="/aboutme.png">
 
-	</Standard>
-</html>
+            <div class="aboutTerminalText">
+                <h1 ># About me</h1>
+
+                <p class="aboutMeText">
+                    Hello, I'm Natan. A Computer Science student at the University of London specializing in Data Science, studying online from Pittsburgh.
+                     I've been writting software for about 3 years now. I enjoy gaining a low level understanding of systems and architecture. Hence why I build it.
+                </p>
+                <p class="aboutMeText">
+                    I built <a class="descriptionLink" href="/projects/oli-nat">Oli-Nat</a>, my own statically typed programming language with a bytecode virtual machine, type checker and garbage collector written by hand in C. 
+                    I run <a class="descriptionLink" href="/projects/midascloud">MidasCloud</a>, a self-hosted cloud running docker containers on a custom network configuration focused on safety (See live status on footer). 
+                    Before either of those, I worked in low level graphics, making projects like a <a class="descriptionLink" href="/projects/physics-opengl">real-world physiques simulation</a> and <a class="descriptionLink" href="/projects/galactic-inc">game-engine</a> with OpenGl/SFML in C++.
+                </p>
+
+                <h2 >## Focus</h2>
+
+                <p class="aboutMeText"> 
+                    I'm focused on systems, infrastructure and security, and I'm looking for an internship where I can work on real systems alongside engineers 
+                    who've been doing it for years. If something here caught your eye,<a class="descriptionLink" href="/socials">I'd love to hear from you.</a>
+                </p>
+            </div>
+            
+        </div>
+    </TerminalCard>
+
+    <!--Skills as relating to the projects, things like languages, tools etc -->
+    <TerminalCard class="skillsTerminal" headerContent="nvim ~/.config/skills.yaml">
+        <div class="skillsDiv">
+            <div class="TechnicalSkills">
+                <span class="skillsTitle">Technical Skills:</span>
+
+                <ul class="skillsList">
+                    <li>C/C++</li>
+                    <li>Typescript</li>
+                    <li>JavaScript</li>
+                    <li>SQL/SQLite</li>
+                    <li>Python</li>
+                    <li>OpenGL & Graphics</li>
+                    <li>Linux System Admin</li>
+                    <li>Networking</li>
+                </ul>
+                
+            </div>
+
+            <div class="Tools">
+                <span class="skillsTitle">Tools:</span>
+                <ul class="skillsList">
+                    <li>Docker</li>
+                    <li>Proxmox</li>
+                    <li>Cloudflare</li>
+                    <li>Git & Github</li>
+                    <li>React & Express</li>
+                    <li>OpenGL & GLFW</li>
+                    <li>Obsidian</li>
+                </ul>
+            </div>
+
+            <div class="SoftSkills">
+                <span class="skillsTitle">Soft Skills:</span>
+                <ul class="skillsList-Row">
+                    <li>Clear technical writing & documentation</li>
+                    <li>Modularized problem solving</li>
+                    <li>Self-directed learning</li>
+                </ul>
+            </div>
+        </div>
+
+    </TerminalCard>
+
+    <!--Experience -->
+    <TerminalCard class="experienceTerminal" headerContent="ls ~/experience | grep 'please'">
+    </TerminalCard>
+
+    <!--Education and certificates -->
+    <TerminalCard class="educationTerminal" headerContent="ssh education@192.168.12.50">
+    </TerminalCard>
+
+    <!--Contacct and resume -->
+    <TerminalCard class="contactTerminal" headerContent={"find /etc/CONTACT -name " + `"Resume.pdf"`}>
+    </TerminalCard> 
+</div>
+
+</Standard>

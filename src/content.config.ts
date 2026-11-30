@@ -5,7 +5,7 @@ import { z } from "astro/zod";
 //load in all of the content from the markdown files with the different project descriptions
 const githubProjectsCollection = defineCollection 
 ({
-    loader: glob({pattern: '**/*.md', base: './src/content/projects'}),
+    loader: glob({pattern: '**/*.{md,mdx}', base: './src/content/projects'}),
     schema: z.object({
         title: z.string(),
         githubLink: z.string(),

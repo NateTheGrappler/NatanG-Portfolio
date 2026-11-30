@@ -36,7 +36,7 @@ const [repoData, contributors, starCount, languageInformation] = await Promise.a
             <!--This would be where the buttons go, the title/owner, all that -->
             <div class="TerminalTop">
                 <div class="TerminalTopLeft">
-                    <span class={"roundedButton1"}></span>
+                    <span class="roundedButton1"></span>
                     <span class="roundedButton2"></span>
                     <span class="roundedButton3"></span>
                 </div>
@@ -61,7 +61,7 @@ const [repoData, contributors, starCount, languageInformation] = await Promise.a
             <div class="TerminalBottom">
                 {contributors.length > 0 && (
                     <ul class="avatars">
-                    {contributors.slice(0, 5).map((c) => (
+                    {contributors.slice(0, 5).map((c: any) => (
                         <li>
                         <img
                             src={`${c.avatar_url}&s=64`}

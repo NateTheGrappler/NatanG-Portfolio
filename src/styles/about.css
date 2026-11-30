@@ -1,0 +1,169 @@
+.TerminalsGrid
+{
+    width: min(1300px, 100% - 2rem);
+    margin-inline: auto;
+    margin-top: clamp(40px, 6vw, 40px);
+    display: grid;
+    grid-template-columns: 5fr 2fr 3fr;
+    grid-template-rows: minmax(14rem, auto) minmax(18rem, auto) auto;
+    grid-template-areas:
+    "about     about      skills"
+    "about     about      experience"
+    "education contact    contact";
+    gap: 0.75rem;
+}
+
+.aboutTerminal      { grid-area: about; }
+.skillsTerminal     { grid-area: skills; }
+.experienceTerminal { grid-area: experience; }
+.educationTerminal  { grid-area: education; }
+.contactTerminal    { grid-area: contact; }
+
+
+.aboutTerminalDiv
+{
+    display: flex;
+    flex-direction: row;
+}
+.aboutMeImg
+{
+    border-radius: 30px;
+    padding:20px;
+    max-width: 35%;
+    height: auto;
+}
+.aboutTerminalText
+{
+    display: flex;
+    flex-direction: column;
+    flex: auto;
+    padding: 10px;
+}
+.aboutTerminalText h1
+{
+    margin-top: 10px;
+    font-family: "Terminus";
+    color: var(--color-text);
+
+}
+.aboutTerminalText h2
+{
+    margin-top: 40px;
+    font-family: "Terminus";
+    color: var(--color-text);
+} 
+
+.aboutMeText
+{
+    margin-top: 10px;
+    white-space: pre-line;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 23px;
+}
+.aboutMeList
+{
+    margin-top: 10px;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--muted);
+    font-size: 16px;
+    list-style-type:circle;
+    align-items: left;
+
+}
+.aboutMeList li
+{
+    margin-top: 5px;
+}
+
+.descriptionLink {
+    text-decoration: none;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+    color: var(--dark-text);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    margin: 2px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease-out, color 0.2s ease-out, transform 0.2s ease-in;
+}
+
+.descriptionLink:hover {
+    color: var(--bg);
+    background-color: var(--dark-text);
+    transform: scale(1.05);
+    text-decoration: none;
+}
+
+/*------------Skills-------------*/
+.skillsDiv
+{
+    display: grid;
+    grid-template-columns: 5fr 5fr;
+    grid-template-rows: auto auto;
+        grid-template-areas:
+    "tech     tool"
+    "soft     soft";
+}
+.skillsTitle
+{
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace; 
+    font-size: 16px;
+    display: block;
+}
+.TechnicalSkills
+{
+    grid-area: tech;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    margin-top: 3px;
+}
+.Tools
+{
+    grid-area: tool;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    margin-top: 3px;
+}
+.SoftSkills
+{
+    grid-area: soft;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    margin-top: 3px;
+
+}
+
+.skillsList
+{
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace; 
+    list-style: none;
+    padding-left: 5px;
+    font-size: 14px;
+
+}
+.skillsList li
+{
+    margin-top: 5px;
+}
+.skillsList-Row
+{
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace; 
+    list-style: none;
+    padding-left: 5px;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+}
+.skillsList-Row li
+{
+    margin-top: 10px;
+}

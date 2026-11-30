@@ -1,5 +1,4 @@
 ---
-const { title } = Astro.props;
 import "../styles/standardLayout.css"
 import DirPath from "../components/DirPath.astro"
 import { checkHomelabStatus } from "../tools/midascloudFetch";
@@ -8,8 +7,27 @@ const homelabData = await checkHomelabStatus();
 //console.log(homelabData);
 ---
 
-<html>
-    <head><title>{title}</title></head>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Natan Guzinski</title>
+
+        <!--Get the saved theme from user so it sticks between routes -->
+          <script is:inline>
+            try 
+            {
+                document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "midas";
+            } 
+            catch 
+            {
+                document.documentElement.dataset.theme = "midas";
+            }
+        </script>
+	</head>
 
     <body>
 
@@ -47,16 +65,23 @@ const homelabData = await checkHomelabStatus();
                     <span class="sep">©</span>
                     <span> Natan Guzinski</span>
                     <span class="sep">-</span>
-                    <span>HomeLab Status:</span>
-                    <span class="homelabStatusText">
-                        {homelabData.ok ? "Raising my Power Bill" : "Probably on Fire."}
-                    </span>
+                    <span><span style="color: var(--accent)">Homelab</span> Status:</span>
+                    <a style="text-decoration: none;" href = "https://github.com/NateTheGrappler/MidasCloudHomepage" target="_blank">
+                        <span class="homelabStatusText">
+                            {homelabData.ok ? "Raising my Power Bill" : "Probably on Fire."}
+                        </span>
+                    </a>
+
                     <span class={homelabData.ok ? "blinkingLight-On" : "blinkingLight-Off"}></span>
 
                 </div>
 
                 <!--Socials with the links, and github commit and what not -->
                 <div class="socials">
+                    <span class="viewsLabel"> People before you:</span>
+                    <span class="ViewCount">∞</span>
+                    <span class="sep">-</span>
+
 
                     <a href="https://github.com/NateTheGrappler" target="_blank" rel="noopener" aria-label="GitHub profile">
                         <svg class="social-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -83,6 +108,13 @@ const homelabData = await checkHomelabStatus();
                         </svg>
                     </a>
                     
+                    <script>
+                        //just fetch the viewcount update from the api and then set the increment
+                        import { setViewCount } from "../tools/siteViewCount";
+                        const viewCount = await setViewCount();
+                        const spanElement = document.querySelector(".ViewCount");
+                        spanElement!.textContent = viewCount === null ? ("∞ views") : (viewCount.toLocaleString() + " views");
+                    </script>
                     
                 </div>
 
