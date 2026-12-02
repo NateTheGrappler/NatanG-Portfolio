@@ -45,14 +45,14 @@ import "../styles/about.css";
                 <span class="skillsTitle">Technical Skills:</span>
 
                 <ul class="skillsList">
-                    <li>C/C++</li>
-                    <li>Typescript</li>
-                    <li>JavaScript</li>
+                    <li><a class="linkedSkill" href="/projects/oli-nat">C/C++</a></li>
+                    <li><a class="linkedSkill" href="/projects/olinat-playground">Typescript</a></li>
+                    <li><a class="linkedSkill" href="/projects/olinat-playground">JavaScript</a></li>
                     <li>SQL/SQLite</li>
                     <li>Python</li>
-                    <li>OpenGL & Graphics</li>
-                    <li>Linux System Admin</li>
-                    <li>Networking</li>
+                    <li><a class="linkedSkill" href="/projects/physics-opengl">OpenGL & Graphics</a></li>
+                    <li><a class="linkedSkill" href="/projects/midascloud">Linux System Admin</a></li>
+                    <li><a class="linkedSkill" href="/projects/midascloud">Networking</a></li>
                 </ul>
                 
             </div>
@@ -60,20 +60,20 @@ import "../styles/about.css";
             <div class="Tools">
                 <span class="skillsTitle">Tools:</span>
                 <ul class="skillsList">
-                    <li>Docker</li>
-                    <li>Proxmox</li>
-                    <li>Cloudflare</li>
+                    <li><a class="linkedSkill" href="/projects/midascloud">Docker</a></li>
+                    <li><a class="linkedSkill" href="/projects/midascloud">Proxmox</a></li>
+                    <li><a class="linkedSkill" href="/projects/midascloud">Cloudflare</a></li>
                     <li>Git & Github</li>
-                    <li>React & Express</li>
-                    <li>OpenGL & GLFW</li>
-                    <li>Obsidian</li>
+                    <li><a class="linkedSkill" href="/projects/portfolio">React & Express</a></li>
+                    <li><a class="linkedSkill" href="/projects/galactic-inc">SFML & GLFW</a></li>
+                    <li><a class="linkedSkill" href="/projects/obsidian-math-plugin">Obsidian</a></li>
                 </ul>
             </div>
 
             <div class="SoftSkills">
                 <span class="skillsTitle">Soft Skills:</span>
                 <ul class="skillsList-Row">
-                    <li>Clear technical writing & documentation</li>
+                    <li><a class="linkedSkill" href="/projects/olinat-playground">Clear technical writing & documentation</a></li>
                     <li>Modularized problem solving</li>
                     <li>Self-directed learning</li>
                 </ul>
@@ -88,10 +88,51 @@ import "../styles/about.css";
 
     <!--Education and certificates -->
     <TerminalCard class="educationTerminal" headerContent="ssh education@192.168.12.50">
+        <div class="educationDiv">
+            <div class="collegeDegreeDiv">
+                <div class="uniTitleHolder">
+                    <span class="UniTitle">University of London</span>
+                    <img
+                        src="/UOL-Crest.png"
+                        class="UOL-Image"
+                        width="22" height="22"
+                        alt="University of London crest"
+                    />
+                </div>
+
+                <span class="UniDesc"> BSc Computer Science</span>
+                <span class="UniDesc"> (Data Science Specialization)</span>
+                <span class="UniDate"> 2026-2029</span>
+            </div>
+
+            <div class="borderDiv"></div>
+
+            <div class="certificationDiv">
+                <span class="certsTitle">Certifications:</span>
+                <ul class="certStrip" tabindex="0" aria-label="Certifications, scrollable">
+                    <li>
+                    <a href="https://coursera.org/verify/professional-cert/35W51QXED13T" target="_blank" rel="noopener">
+                        <span>Google IT Support</span>
+                        <img src="/certs/google-it.png" alt="Google IT Support Professional Certificate" loading="lazy" />
+                    </a>
+                    </li>
+                    <li>
+                    <a href="https://coursera.org/verify/professional-cert/W45AZAT0P5UX" target="_blank" rel="noopener">
+                        <span>IBM Full Stack Developer</span>
+                        <img src="/certs/ibm-full-stack.png" alt="IBM Full Stack Software Developer Professional Certificate" loading="lazy" />
+                    </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+
     </TerminalCard>
 
     <!--Contacct and resume -->
     <TerminalCard class="contactTerminal" headerContent={"find /etc/CONTACT -name " + `"Resume.pdf"`}>
+        
     </TerminalCard> 
 </div>
 

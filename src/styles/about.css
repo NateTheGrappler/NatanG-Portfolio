@@ -13,6 +13,7 @@
     gap: 0.75rem;
 }
 
+
 .aboutTerminal      { grid-area: about; }
 .skillsTerminal     { grid-area: skills; }
 .experienceTerminal { grid-area: experience; }
@@ -25,6 +26,8 @@
     display: flex;
     flex-direction: row;
 }
+
+
 .aboutMeImg
 {
     border-radius: 30px;
@@ -109,7 +112,7 @@
 }
 .skillsTitle
 {
-    color: var(--text);
+    color: var(--techSkillsColor);
     font-family: "JetBrains Mono", monospace; 
     font-size: 16px;
     display: block;
@@ -153,6 +156,19 @@
 {
     margin-top: 5px;
 }
+.linkedSkill
+{
+    text-decoration: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease-out, transform 0.2s ease-in;
+}
+.linkedSkill:hover
+{
+    color: var(--accent);
+    transform: scale(1.3);
+    text-decoration: none;
+}
 .skillsList-Row
 {
     color: var(--muted);
@@ -166,4 +182,186 @@
 .skillsList-Row li
 {
     margin-top: 10px;
+}
+.skillsList-Row li a
+{
+    text-decoration: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+/*--------Stuff for the certificates and degree--------*/
+.educationDiv
+{  
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.collegeDegreeDiv
+{
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    padding: 15px;
+    gap: 8px;
+
+}
+.UniTitle
+{
+    color: var(--text);
+    font-family: "Terminus";
+    font-size: 28px;
+    font-weight: 600;
+}
+.uniTitleHolder
+{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.UOL-Image
+{
+    margin-left: 5px;
+}
+.UniDesc
+{
+    font-family: "JetBrains Mono";
+    color: var(--muted);
+    font-size: 15px;
+}
+.UniDate
+{
+    font-family: "JetBrains Mono";
+    color: #50D764;
+    font-size: 16px;
+}
+.borderDiv
+{
+    min-width: 1px;
+    border-left: solid 1px var(--pc-border);
+    margin-top: 15px;
+    margin-bottom: 15px;
+
+}
+.certificationDiv
+{
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+    margin-right: 15px;
+    flex: 1 1 260px;
+    min-width: 0;
+    margin-left: 20px;
+    max-width: 300px;
+}
+
+.certsTitle
+{
+    color: var(--muted);
+    font-family: "Terminus";
+    font-size: 16px;
+    font-weight: 600;
+}
+.certStrip 
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 120px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0 0.5rem 0 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dark-text) transparent;
+}
+
+.certStrip li 
+{
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+.certStrip a 
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.certStrip img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--pc-border);
+}
+
+.certStrip:focus-visible 
+{
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+
+@media (max-width: 800px)
+{
+    .TerminalsGrid 
+    {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+        "about"
+        "skills"
+        "education"
+        "experience"
+        "contact";
+    }
+    .aboutTerminalDiv
+    {
+        flex-direction: column;
+    }
+    .aboutMeImg
+    {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        object-position: center 0%;
+    }
+    .educationDiv 
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .borderDiv 
+    {
+        display: none;
+    }
+
+    .collegeDegreeDiv 
+    {
+        padding: 3px;
+        margin: 10px;
+    }
+
+    .certificationDiv 
+    {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        padding: 3px;
+        margin: 10px;
+    }
+
 }
