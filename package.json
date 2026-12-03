@@ -19,7 +19,12 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.13",
+    "d3-force": "^3.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-force-graph-2d": "^1.29.3"
+  },
+  "devDependencies": {
+    "@types/d3-force": "^3.0.10"
   }
 }

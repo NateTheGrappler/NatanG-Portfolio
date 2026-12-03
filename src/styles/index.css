@@ -646,8 +646,44 @@
 }
 .obsidian           
 { 
-    grid-area: obsidian
+    grid-area: obsidian;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--footer);
+    min-height: 400px;
 }
+.graphArea 
+{
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+.brainTitleDiv
+{
+    display: flex;
+    flex-direction: row;
+    padding: 15px;
+    background-color: transparent;
+    position: absolute;
+}
+.brainTitleDiv span
+{
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: row;
+}
+.brainTitleDiv svg
+{
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    margin-right: 10px;
+}
+
+
 .midasCloudStatus
 {
     grid-area: midasCloudStatus
