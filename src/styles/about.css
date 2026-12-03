@@ -4,21 +4,63 @@
     margin-inline: auto;
     margin-top: clamp(40px, 6vw, 40px);
     display: grid;
-    grid-template-columns: 5fr 2fr 3fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 3fr);
     grid-template-rows: minmax(14rem, auto) minmax(18rem, auto) auto;
     grid-template-areas:
     "about     about      skills"
-    "about     about      experience"
-    "education contact    contact";
-    gap: 0.75rem;
+    "about     about      education"
+    "experience contact    contact";
+    gap: 1rem;
 }
 
 
-.aboutTerminal      { grid-area: about; }
-.skillsTerminal     { grid-area: skills; }
-.experienceTerminal { grid-area: experience; }
-.educationTerminal  { grid-area: education; }
-.contactTerminal    { grid-area: contact; }
+.aboutTerminal      
+{
+    grid-area: about; 
+    transition: transform 0.2s ease-in-out;
+}
+.skillsTerminal     
+{
+    grid-area: skills; 
+    transition: transform 0.2s ease-in-out;
+}
+.experienceTerminal 
+{
+    grid-area: experience;
+    transition: transform 0.2s ease-in-out;
+}
+.educationTerminal  
+{
+    grid-area: education;
+    transition: transform 0.2s ease-in-out;
+
+}
+.contactTerminal    
+{
+    grid-area: contact;
+    transition: transform 0.2s ease-in-out;
+}
+
+.aboutTerminal:hover
+{
+    transform: scale(1.02);
+}
+.skillsTerminal:hover
+{
+    transform: scale(1.02);
+}
+.experienceTerminal:hover
+{
+    transform: scale(1.02);
+}
+.educationTerminal:hover
+{
+    transform: scale(1.02);
+}
+.contactTerminal:hover
+{
+    transform: scale(1.02);
+}
 
 
 .aboutTerminalDiv
@@ -192,111 +234,110 @@
 
 /*--------Stuff for the certificates and degree--------*/
 .educationDiv
-{  
+{
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 360px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dark-text) transparent;
 }
+
 .collegeDegreeDiv
 {
     display: flex;
-    flex: 0 0 auto;
     flex-direction: column;
-    padding: 15px;
     gap: 8px;
+    padding: 12px 15px 0;
+}
 
-}
-.UniTitle
-{
-    color: var(--text);
-    font-family: "Terminus";
-    font-size: 28px;
-    font-weight: 600;
-}
 .uniTitleHolder
 {
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 6px;
 }
-.UOL-Image
+
+.UniTitle
 {
-    margin-left: 5px;
+    color: var(--text);
+    font-family: "Terminus", "JetBrains Mono", monospace;
+    font-size: 24px;
+    font-weight: 600;
 }
+
 .UniDesc
 {
-    font-family: "JetBrains Mono";
+    font-family: "JetBrains Mono", monospace;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 14px;
 }
+
 .UniDate
 {
-    font-family: "JetBrains Mono";
-    color: #50D764;
-    font-size: 16px;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--aboutMeAccent);
+    font-size: 15px;
 }
+
 .borderDiv
 {
-    min-width: 1px;
-    border-left: solid 1px var(--pc-border);
-    margin-top: 15px;
-    margin-bottom: 15px;
-
+    border-top: 1px solid var(--pc-border);
+    margin: 0 15px;
 }
+
 .certificationDiv
 {
     display: flex;
     flex-direction: column;
-    padding: 12px;
-    gap: 10px;
-    margin-right: 15px;
-    flex: 1 1 260px;
+    gap: 8px;
+    padding: 0 15px 12px;
     min-width: 0;
-    margin-left: 20px;
-    max-width: 300px;
 }
 
 .certsTitle
 {
     color: var(--muted);
-    font-family: "Terminus";
+    font-family: "Terminus", "JetBrains Mono", monospace;
     font-size: 16px;
     font-weight: 600;
 }
-.certStrip 
+
+.certStrip
 {
     display: flex;
-    flex-direction: column;
     gap: 0.75rem;
-    max-height: 120px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-snap-type: y mandatory;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     list-style: none;
-    margin: 0.5rem 0 0;
-    padding: 0 0.5rem 0 0;
+    margin: 0;
+    padding: 0 0 0.5rem;
     scrollbar-width: thin;
     scrollbar-color: var(--dark-text) transparent;
 }
 
-.certStrip li 
+.certStrip li
 {
     flex: 0 0 auto;
+    width: 150px;
     scroll-snap-align: start;
 }
 
-.certStrip a 
+.certStrip a
 {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
     color: var(--muted);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-.certStrip img {
+.certStrip img
+{
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
@@ -304,7 +345,7 @@
     border: 1px solid var(--pc-border);
 }
 
-.certStrip:focus-visible 
+.certStrip:focus-visible
 {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
@@ -364,4 +405,128 @@
         margin: 10px;
     }
 
+}
+
+/*-------_Socials-----------------*/
+.socialsDiv
+{
+    display: grid;
+    grid-template-columns: 5fr 5fr ;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+    "github  linkedin"
+    "resume  email";
+    gap: 0.5rem;
+    padding: 10px;
+}
+
+.githubDiv
+{
+    grid-area: github;
+    border: solid 1px var(--pc-border);
+    border-radius: 5px;
+    padding: 10px;
+}
+.linkedinDiv
+{
+    grid-area: linkedin;
+    border: solid 1px var(--pc-border);
+    border-radius: 5px;
+    padding: 10px;
+
+}
+.emailDiv
+{
+    grid-area: email;
+    border: solid 1px var(--pc-border);
+    border-radius: 5px;
+    padding: 10px;
+}
+.ResumeDiv
+{
+    grid-area: resume;
+    border: solid 1px var(--pc-border);
+    border-radius: 5px;
+    padding: 10px;
+}
+.githubDiv,
+.linkedinDiv,
+.emailDiv,
+.ResumeDiv
+{
+    transition: transform 0.2s ease-in-out;
+}
+.githubDiv:hover,
+.linkedinDiv:hover,
+.emailDiv:hover,
+.ResumeDiv:hover
+{
+    transform: scale(1.02);
+}
+.SocialLink
+{
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+.social-icon 
+{
+    height: 24px;
+    width: 24px;
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+.SocialLink:hover .social-icon
+{
+    color: var(--accent);
+}
+.socialsTitleDiv
+{
+    display: flex;
+    flex-direction: row;
+    color: var(--text);
+    font-family: "Terminus", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+.SocialLink:hover .socialsTitleDiv
+{
+    color: var(--accent);
+}
+
+.socialsTitleDiv svg
+{
+    width: 18px;
+    height: 18px;
+    margin-left: 8px;
+}
+
+.socialSubScript
+{
+    margin-top: 15px;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--muted);
+    font-size: 13px;
+    display: block;
+    text-decoration: none;
+
+}
+.socialRedirect
+{
+    margin-top: 3px;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--aboutMeAccent);
+    font-size: 12px;
+    display: block;
+    text-decoration: none;
+}
+.socialRedirectRes
+{   
+    margin-top: 3px;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--accent);
+    font-size: 12px;
+    display: block;
+    text-decoration: none;
 }

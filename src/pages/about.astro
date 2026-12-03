@@ -19,12 +19,12 @@ import "../styles/about.css";
 
                 <p class="aboutMeText">
                     Hello, I'm Natan. A Computer Science student at the University of London specializing in Data Science, studying online from Pittsburgh.
-                     I've been writting software for about 3 years now. I enjoy gaining a low level understanding of systems and architecture. Hence why I build it.
+                     I've been writing software for about 3 years now. I enjoy gaining a low level understanding of systems and architecture. Hence why I build it.
                 </p>
                 <p class="aboutMeText">
                     I built <a class="descriptionLink" href="/projects/oli-nat">Oli-Nat</a>, my own statically typed programming language with a bytecode virtual machine, type checker and garbage collector written by hand in C. 
-                    I run <a class="descriptionLink" href="/projects/midascloud">MidasCloud</a>, a self-hosted cloud running docker containers on a custom network configuration focused on safety (See live status on footer). 
-                    Before either of those, I worked in low level graphics, making projects like a <a class="descriptionLink" href="/projects/physics-opengl">real-world physiques simulation</a> and <a class="descriptionLink" href="/projects/galactic-inc">game-engine</a> with OpenGl/SFML in C++.
+                    I run <a class="descriptionLink" href="/projects/midascloud">MidasCloud</a>, a self-hosted cloud running docker containers on a custom network configuration focused on security (See live status on footer). 
+                    Before either of those, I worked in low level graphics, making projects like a <a class="descriptionLink" href="/projects/physics-opengl">real-world physics simulation</a> and <a class="descriptionLink" href="/projects/galactic-inc">game-engine</a> with OpenGl/SFML in C++.
                 </p>
 
                 <h2 >## Focus</h2>
@@ -73,17 +73,13 @@ import "../styles/about.css";
             <div class="SoftSkills">
                 <span class="skillsTitle">Soft Skills:</span>
                 <ul class="skillsList-Row">
-                    <li><a class="linkedSkill" href="/projects/olinat-playground">Clear technical writing & documentation</a></li>
-                    <li>Modularized problem solving</li>
                     <li>Self-directed learning</li>
+                    <li><a class="linkedSkill" href="/projects/olinat-playground">Clear technical writing & documentation</a></li>
+                    <li>Breaking problems into small, testable steps</li>
                 </ul>
             </div>
         </div>
 
-    </TerminalCard>
-
-    <!--Experience -->
-    <TerminalCard class="experienceTerminal" headerContent="ls ~/experience | grep 'please'">
     </TerminalCard>
 
     <!--Education and certificates -->
@@ -130,9 +126,74 @@ import "../styles/about.css";
 
     </TerminalCard>
 
+    <!--Experience -->
+    <TerminalCard class="experienceTerminal" headerContent="ls ~/experience | grep 'please'">
+    </TerminalCard>
+
     <!--Contacct and resume -->
     <TerminalCard class="contactTerminal" headerContent={"find /etc/CONTACT -name " + `"Resume.pdf"`}>
-        
+        <div class="socialsDiv">
+
+            <div class="githubDiv">
+                <a class="SocialLink" href="https://github.com/NateTheGrappler" target="_blank" rel="noopener" aria-label="GitHub profile">
+                    <div class="socialsTitleDiv">
+                        <span>Github -</span>
+                        <svg class="social-icon" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z" transform="scale(64)" fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                    <span class="socialSubScript">github.com/NateTheGrappler</span>
+                    <span class="socialRedirect">./github/opensource</span>
+                </a>
+            </div>
+
+
+
+            <div class="linkedinDiv">
+                    <a class="SocialLink" href="https://www.linkedin.com/in/natanguzinski/" target="_blank" rel="noopener" aria-label="Connect on Linkedin!">
+                    <div class="socialsTitleDiv">
+                        <span>Linkedin</span>
+                        <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+                            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+                        </svg>
+                    </div>
+
+                    <span class="socialSubScript">Professional Profile</span>
+                    <span class="socialRedirect">./connect-here</span>
+                </a>
+            </div>
+
+            <div class="emailDiv">
+                    <a class="SocialLink" href="mailto:guzinskinatan@gmail.com" target="_blank" rel="noopener" aria-label="Send me an Email!">
+                    <div class="socialsTitleDiv">
+                        <span>Email -</span>
+                        <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
+                            <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+                        </svg>
+                    </div>
+
+                    <span class="socialSubScript">Shoot me an Email</span>
+                    <span class="socialRedirect">./get-in-touch</span>
+                </a>
+            </div>
+
+
+            <div class="ResumeDiv">
+                <a class="SocialLink" href="https://github.com/NateTheGrappler" target="_blank" rel="noopener" aria-label="GitHub profile">
+                    <div class="socialsTitleDiv">
+                        <span>Resume -</span>
+                        <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-pdf" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2h-1v-1h1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM1.6 11.85H0v3.999h.791v-1.342h.803q.43 0 .732-.173.305-.175.463-.474a1.4 1.4 0 0 0 .161-.677q0-.375-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.38.57.57 0 0 1-.238.241.8.8 0 0 1-.375.082H.788V12.48h.66q.327 0 .512.181.185.183.185.522m1.217-1.333v3.999h1.46q.602 0 .998-.237a1.45 1.45 0 0 0 .595-.689q.196-.45.196-1.084 0-.63-.196-1.075a1.43 1.43 0 0 0-.589-.68q-.396-.234-1.005-.234zm.791.645h.563q.371 0 .609.152a.9.9 0 0 1 .354.454q.118.302.118.753a2.3 2.3 0 0 1-.068.592 1.1 1.1 0 0 1-.196.422.8.8 0 0 1-.334.252 1.3 1.3 0 0 1-.483.082h-.563zm3.743 1.763v1.591h-.79V11.85h2.548v.653H7.896v1.117h1.606v.638z"/>
+                        </svg>
+                    </div>
+
+                    <span class="socialSubScript">Professional experience & Qualifications</span>
+                    <span class="socialRedirectRes">~/documents/resume.pdf</span>
+                </a>
+            </div>
+
+        </div>
     </TerminalCard> 
 </div>
 
