@@ -1,6 +1,7 @@
 ---
 import "../styles/standardLayout.css"
 import DirPath from "../components/DirPath.astro"
+import  Constellation  from "../components/Constellation.astro";
 import { checkHomelabStatus } from "../tools/midascloudFetch";
 
 const homelabData = await checkHomelabStatus();
@@ -32,7 +33,9 @@ const homelabData = await checkHomelabStatus();
     <body>
 
         <!--Background effect eventually -->
-        <div id="bg" aria-hidden="true"></div>
+        <div id="bg" aria-hidden="true">
+            <Constellation />
+        </div>
         
         <!--The bar for going to things like projects/about/more etc -->
         <nav class="navBar">

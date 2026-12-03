@@ -127,7 +127,68 @@ import "../styles/about.css";
     </TerminalCard>
 
     <!--Experience -->
-    <TerminalCard class="experienceTerminal" headerContent="ls ~/experience | grep 'please'">
+    <TerminalCard class="experienceTerminal" headerContent={"$ git log --author=" + `"Natan`}>
+        <div class="ExperDiv" tabindex="0" aria-label = "Experience, scrollable">
+
+            <!--MidasCloud -->
+            <div class="githubEntryDiv">
+                <div class="gitEntryHeader">
+                     <span class="gitEntryTitle"><span class="gitHash">a3f9c1</span> MidasCloud - Owner & Admin</span>
+                    <span class="gitEntryDate">2024 - Present</span>
+                </div>
+
+                <p class="gitEntryContent">
+                    Run a Proxmox homelab serving files, note sync and media to 15 users.
+                    Docker services behind a Cloudflare Tunnel with no open inbound ports,
+                    isolated on its own subnet behind an OPNsense firewall, with live uptime
+                    monitoring. Doubles as my sandbox for hands-on security practice.
+                </p>
+            </div>
+
+            <!--NASA -->
+            <div class="githubEntryDiv">
+                <div class="gitEntryHeader">
+                    <span class="gitEntryTitle"><span class="gitHash">e91b07</span> - NASA App Development Challenge - Lead Software Developer</span>
+                    <span class="gitEntryDate">Sept – Dec 2024</span>
+                </div>
+
+                <p class="gitEntryContent">
+                    Led development of a time-accurate 3D simulation of the Artemis II
+                    mission from NASA-provided data, rendered in the browser with p5.js.
+                    International finalist, top 8 teams.
+                </p>
+            </div>
+
+            <!--Oli-Nat -->
+            <div class="githubEntryDiv">
+                <div class="gitEntryHeader">
+                    <span class="gitEntryTitle"><span class="gitHash">7b21e0</span> - Oli-Nat - Open-Source Maintainer</span>
+                    <span class="gitEntryDate">2026 - Present</span>
+                </div>
+                <p class="gitEntryContent">
+                    Designed and maintain my own programming language, reviewing and
+                    merging contributions from 4 community developers, backed by an
+                    automated test suite.
+                </p>
+            </div>
+
+            <!--Steam tank -->
+            <div class="githubEntryDiv">
+                <div class="gitEntryHeader">
+                    <span class="gitEntryTitle"><span class="gitHash">c4d812</span> -  NJSBA STEAM Tank Challenge - Co-Lead Software Developer</span>
+                    <span class="gitEntryDate">Jan – May 2025</span>
+                </div>
+
+                <p class="gitEntryContent">
+                    Co-built Flourish, a smart plant pot with an AI-powered mobile app,
+                    and trained the model that detects plant conditions. Top 10 of 70
+                    New Jersey schools, pitched in person to industry leaders and Army
+                    engineers, 4 recognition badges.
+                </p>
+            </div>
+
+
+        </div>
     </TerminalCard>
 
     <!--Contacct and resume -->

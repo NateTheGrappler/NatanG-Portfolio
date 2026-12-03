@@ -289,6 +289,8 @@
     font-weight: bold;
     display: flex;
     flex-direction: row;
+    justify-content: space-between;
+
 }
 .themeTitleDiv svg
 {
@@ -376,6 +378,48 @@
 { 
     outline: 2px solid var(--accent); outline-offset: 2px;
  }
+
+.bgToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+
+.bgTrack {
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--pc-border);
+  position: relative;
+  transition: background 200ms ease;
+}
+
+.bgThumb 
+{
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 200ms ease;
+}
+
+.bgToggle[aria-checked="true"] .bgTrack { background: var(--accent); }
+.bgToggle[aria-checked="true"] .bgThumb { transform: translateX(16px); }
+
+.bgToggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 
 
 .clickMe

@@ -210,6 +210,13 @@ body {
     pointer-events: none;
 }
 
+/*turn off the ability to select text when bg effect is active*/
+html.constellating 
+{
+  user-select: none;
+  cursor:grabbing;
+}
+
 /*--------------------------------NAVBAR---------------------------------*/
 /*Head of linux dir path and other sections*/
 .navBar {

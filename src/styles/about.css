@@ -11,6 +11,19 @@
     "about     about      education"
     "experience contact    contact";
     gap: 1rem;
+    overflow-x: hidden;
+    opacity: 0.9;
+}
+
+@keyframes slideInRight
+{
+    from { opacity: 0; transform: translateX(-1000px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft
+{
+    from { opacity: 0; transform: translateX(1000px); }
+    to   { opacity: 1; transform: translateX(0); }
 }
 
 
@@ -18,49 +31,58 @@
 {
     grid-area: about; 
     transition: transform 0.2s ease-in-out;
+    animation: slideInRight 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
 }
 .skillsTerminal     
 {
     grid-area: skills; 
     transition: transform 0.2s ease-in-out;
+    animation: slideInLeft 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
 }
 .experienceTerminal 
 {
     grid-area: experience;
     transition: transform 0.2s ease-in-out;
+    animation: slideInRight 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
 }
 .educationTerminal  
 {
     grid-area: education;
     transition: transform 0.2s ease-in-out;
+    animation: slideInLeft 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
 
 }
 .contactTerminal    
 {
     grid-area: contact;
     transition: transform 0.2s ease-in-out;
+    animation: slideInLeft 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
 }
 
-.aboutTerminal:hover
-{
-    transform: scale(1.02);
-}
-.skillsTerminal:hover
-{
-    transform: scale(1.02);
-}
-.experienceTerminal:hover
-{
-    transform: scale(1.02);
-}
-.educationTerminal:hover
-{
-    transform: scale(1.02);
-}
-.contactTerminal:hover
-{
-    transform: scale(1.02);
-}
+
+
+
+.aboutTerminal:hover        { transform: scale(1.02); }
+.aboutTerminal              { animation-delay: 0ms;}
+
+.skillsTerminal:hover       { transform: scale(1.02); }
+.skillsTerminal             { animation-delay: 160ms;}
+
+.experienceTerminal:hover   { transform: scale(1.02); }
+.experienceTerminal         { animation-delay: 240ms;}
+
+.educationTerminal:hover    { transform: scale(1.02); }
+.educationTerminal          { animation-delay: 320ms;}
+
+.contactTerminal:hover      { transform: scale(1.02); }
+.contactTerminal            { animation-delay: 400;}
+
+
 
 
 .aboutTerminalDiv
@@ -529,4 +551,68 @@
     font-size: 12px;
     display: block;
     text-decoration: none;
+}
+
+.ExperDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 220px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.5rem 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dark-text) transparent;
+}
+
+.ExperDiv:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.githubEntryDiv {
+  flex: 0 0 auto;
+padding: 1rem;
+  border-bottom: 1px dashed var(--pc-border);
+}
+
+.githubEntryDiv:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.gitEntryHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.gitEntryTitle {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.gitHash 
+{
+  color: var(--accent);
+  margin-right: 0.4rem;
+}
+
+.gitEntryDate {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gitEntryContent {
+  margin: 0.4rem 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
 }
