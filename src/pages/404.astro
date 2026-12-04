@@ -1,0 +1,52 @@
+---
+import  Standard  from "../layouts/Standard.astro";
+import  TerminalCard  from "../components/terminalCard.astro";
+import TypeWritter from "../components/typewritter";
+import "../styles/404.css";
+
+const fullUrl: string = Astro.url.toString();
+
+
+---
+
+<Standard>
+    
+    <TerminalCard class="Terminal404" headerContent={"NatanG@WebSpace:~/natanguzinski.dev" + Astro.url.pathname + "$"} >
+        <div class="titleDiv">
+            <span class="errorType">404</span>
+            <div class="titleSupplementDiv">
+                <span class="errorText1">Page Not Found</span>
+                <span class="errorText2">Not Found</span>
+            </div>
+        </div>
+
+        <span class="centerSpan">Diagonising the issue...</span>
+
+        <div class="BlackBoxDiv">
+            <TypeWritter className="errorText" speed={10} client:load 
+              text={"natan@webspace:~$ ./" +  fullUrl + "\n" + 
+                    "Segmentation fault (core dumped)\n" +
+                    "(Oh no, not again man)\n" +
+                    "process exited with status 404\n" + 
+                    "\n" +
+                    "natan@webspace:~$ cd " +  fullUrl + "\n" +
+                    "cd: " +  fullUrl + " No such file or directory\n" +
+                    "\n" +
+                    "natan@webspace:~$ ls ~\n" +
+                    "about/   projects/   rambles/   resume.pdf\n" +
+                    "\n" +
+                    "(Perhaps try?:)\n" +
+                    "natan@webspace:~$ cd ~/█"}
+              />
+        </div>
+
+        <div class="centeringDiv">
+            <a href="/" class="goBackToIndex">
+                <span>Try running "cd ~"?</span>
+            </a>
+        </div>
+
+
+    </TerminalCard>
+
+</Standard>

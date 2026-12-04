@@ -5,6 +5,18 @@ import  Constellation  from "../components/Constellation.astro";
 import { checkHomelabStatus } from "../tools/midascloudFetch";
 
 const homelabData = await checkHomelabStatus();
+
+const themes = [
+  { id: "Midas", label: "Midas" },
+  { id: "Dracula", label: "Dracula" },
+  { id: "Ocean", label: "Ocean" },
+  { id: "Kernel", label: "Kernel" },
+  { id: "Copper", label: "Copper" },
+  { id: "Mono", label: "Mono" },
+  { id: "Disasm", label: "Disasm" },
+  { id: "Rosé", label: "Rosé" },
+  { id: "Homelab", label: "Homelab" },
+];
 //console.log(homelabData);
 ---
 
@@ -36,6 +48,124 @@ const homelabData = await checkHomelabStatus();
         <div id="bg" aria-hidden="true">
             <Constellation />
         </div>
+
+        <div id="sidePanel" class="sidePanelDiv-hidden" aria-expanded="false" aria-controls="sidePanel" aria-label="Open menu">
+
+
+
+            <div class="sideTitle">
+                <span>Where to?</span>
+                <button class="sidePanelCloseButton">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sideThemePicker">
+                <div class="themePicker">
+                    <div class="themeTitleDiv">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-palette-fill" viewBox="0 0 16 16">
+                                <path d="M12.433 10.07C14.133 10.585 16 11.15 16 8a8 8 0 1 0-8 8c1.996 0 1.826-1.504 1.649-3.08-.124-1.101-.252-2.237.351-2.92.465-.527 1.42-.237 2.433.07M8 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m4.5 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3M5 6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
+                            </svg>
+                            <span>Pick a Theme:</span>
+                        </div>
+                    </div>
+
+
+
+                    <span class="themeIndicator" aria-hidden="true"></span>
+                    {themes.map((t) => (
+                        <button class="themeButton" data-theme={t.id} data-pick={t.id} aria-pressed="false">
+                            <div class="themeWindow">
+                                <span class="themeLine"></span>
+                                <span class="themeLine"></span>
+                                <span class="themeLine"></span>
+                            </div>
+                            <span class="themeName">{t.label}</span>
+                        </button>
+                    ))}
+
+                </div>
+                <script>
+                    // everything is looked up INSIDE the side panel, so it never touches the index picker
+                    const root = document.querySelector<HTMLElement>(".sideThemePicker")!;
+                    const sideButtons = root.querySelectorAll<HTMLButtonElement>("[data-pick]");
+                    const sideIndicator = root.querySelector<HTMLElement>(".themeIndicator")!;
+                    const sidePicker = root.querySelector<HTMLElement>(".themePicker")!;
+
+                    function moveSideIndicator(button: HTMLElement, animate = true) {
+                        sideIndicator.classList.toggle("instant", !animate);
+                        sideIndicator.style.width = `${button.offsetWidth}px`;
+                        sideIndicator.style.height = `${button.offsetHeight}px`;
+                        sideIndicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
+                    }
+
+                    let highlighted = "";
+
+                    function highlightSide(theme: string, animate = true) {
+                    if (theme === highlighted) return;
+                    highlighted = theme;
+
+                    sideButtons.forEach((b) => {
+                        const selected = b.dataset.pick === theme;
+                        b.setAttribute("aria-pressed", String(selected));
+                        if (selected) moveSideIndicator(b, animate);
+                    });
+                    }
+
+                    function applySideTheme(theme: string) {
+                        document.documentElement.dataset.theme = theme;
+                        localStorage.setItem("theme", theme);
+                        highlightSide(theme);
+                    }
+
+                    sideButtons.forEach((b) =>
+                        b.addEventListener("click", () => {
+                        const theme = b.dataset.pick!;
+                        if (document.startViewTransition) {
+                            document.startViewTransition(() => applySideTheme(theme));
+                        } else {
+                            applySideTheme(theme);
+                        }
+                        })
+                    );
+
+                    // the panel starts hidden (zero size), so re-measure when it opens or resizes
+                    new ResizeObserver(() => {
+                        const current = sidePicker.querySelector<HTMLElement>('[aria-pressed="true"]');
+                        if (current) moveSideIndicator(current, false);
+                    }).observe(sidePicker);
+
+                    // keep this picker in sync when the theme is changed somewhere else (like the index picker)
+                    new MutationObserver(() =>
+                        highlightSide(document.documentElement.dataset.theme ?? "Midas", false)
+                    ).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+                    
+                    highlightSide(document.documentElement.dataset.theme ?? "Midas", false);
+
+                    
+                </script>
+            </div>
+
+
+            <div class="sideMainContent">
+                <span class="sideDescripter">Main Stuff:</span>
+                <a class="SideNavLink" href = "/about">About</a>
+                <a class="SideNavLink" href = "/projects">Projects</a>
+                <a class="SideNavLink" href = "/rambles">Rambles</a>
+                <a class="SideNavLink" href = "/documents/NatanGuzinskiResume.pdf" target="_blank">Resume</a>
+            </div>
+
+            <div class="sideExtraContent">
+                <span class="sideDescripter">More: </span>
+                <a class="SideNavLink" href = "/about">Notes</a>
+                <a class="SideNavLink" href = "/projects">Socials</a>
+            </div>
+
+        </div>
+        <div id="blurBG" class="blurBG-hidden"></div>
         
         <!--The bar for going to things like projects/about/more etc -->
         <nav class="navBar">
@@ -44,13 +174,54 @@ const homelabData = await checkHomelabStatus();
 
            <!--Filler div for space -->
            <div class="fillDiv"></div>
+            <a class="navlink" href = "/about">About</a>
+            <a class="navlink" href = "/projects">Projects</a>
+            <a class="navlink" href = "/rambles">Rambles</a>
+            <a class="navlink" href = "/documents/NatanGuzinskiResume.pdf" target="_blank">Resume</a>
+            <a id="moreNavLink" class="navlink">More-></a>
 
-           <a class="navlink" href = "/about">About</a>
-           <a class="navlink" href = "/projects">Projects</a>
-           <a class="navlink" href = "/rambles">Rambles</a>
-           <a class="navlink" href = "/documents/NatanGuzinskiResume.pdf" target="_blank">Resume</a>
-           <a class="navlink" href = "/about" >More-></a>
+            <button class="menuButton">
+                <svg class="burgerSvg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 18L20 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M4 12L20 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M4 6L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+
            <div class="marginDiv"></div>
+
+           <script>
+                const menuButton = document.querySelector<HTMLButtonElement>(".menuButton");
+                const closeSideBarButton = document.querySelector<HTMLButtonElement>(".sidePanelCloseButton");
+                const moreNavLink = document.getElementById("moreNavLink");
+
+                const sidePanel = document.getElementById("sidePanel");
+                const bgBlur = document.getElementById("blurBG");
+
+                const changeSideBar = () =>
+                {
+                    //show or hide the sidebar
+                    const isExpanded = sidePanel!.getAttribute('aria-expanded') === 'true';
+                    if(isExpanded)
+                    {
+                        //expand and change
+                        sidePanel!.className = "sidePanelDiv-hidden";
+                        bgBlur!.className = "blurBG-hidden"
+                        sidePanel!.setAttribute("aria-expanded", "false");
+                    }
+                    else
+                    {
+                        sidePanel!.className = "sidePanelDiv-shown";
+                        bgBlur!.className = "blurBG"
+                        sidePanel!.setAttribute("aria-expanded", "true");
+                    }
+                };
+
+                menuButton?.addEventListener("click", () => changeSideBar());
+                closeSideBarButton?.addEventListener("click", () => changeSideBar());
+                moreNavLink?.addEventListener("click", () => changeSideBar());
+           </script>
 
         </nav>
 

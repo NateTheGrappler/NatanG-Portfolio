@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "../styles/typewritter.css"
 
-export default function TypeWritter({text, speed}: {text: string, speed?: number})
+export default function TypeWritter({text, speed, className}: {text: string, speed?: number, className? : string})
 {
     const [shown, setShown] = useState("");
     const [renderCursor, setRenderCursor] = useState(true);
@@ -26,7 +26,7 @@ export default function TypeWritter({text, speed}: {text: string, speed?: number
 
 
     return (    
-        <span className="text">{shown}
+        <span className={["text", className].filter(Boolean).join(" ")}>{shown}
             <span className={renderCursor ? "cursor" : "hideCursor"}>▏</span>
         </span>
     )

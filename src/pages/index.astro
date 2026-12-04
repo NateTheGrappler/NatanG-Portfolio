@@ -5,8 +5,17 @@ import TypeWritter from "../components/typewritter";
 import ProjectCard from '../components/ProjectCard.astro';
 import { nodes, links } from "../tools/parseObisidnaData";
 import NotesGraph from "../components/notedGraph"
-
 import { recentCommits , profileLanguages} from "../tools/githubGetter";
+import { checkHomelabStatus } from "../tools/midascloudFetch";
+
+const homelabData = await checkHomelabStatus();
+const RACK = [
+  { key: "notes",    name: "Notes",    service: "Obsidian LiveSync" },
+  { key: "books",    name: "Books",    service: "Calibre-Web" },
+  { key: "files",    name: "Files",    service: "Nextcloud" },
+  { key: "media",    name: "Media",    service: "Jellyfin" },
+  { key: "homepage", name: "Homepage", service: "Landing portal" },
+];
 
 //get the recent commits and language data for profile
 const profileData = await recentCommits(5);
@@ -129,114 +138,118 @@ const themes = [
 	<div class="ExtraFunDiv">
 		<div class="ExtraFunDivGrid">
 
-			<div id="extraFunBox" class="themePicker">
-				<div class="themeTitleDiv">
-					<div>
-						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-palette-fill" viewBox="0 0 16 16">
-							<path d="M12.433 10.07C14.133 10.585 16 11.15 16 8a8 8 0 1 0-8 8c1.996 0 1.826-1.504 1.649-3.08-.124-1.101-.252-2.237.351-2.92.465-.527 1.42-.237 2.433.07M8 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m4.5 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3M5 6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
-						</svg>
-						<span>Pick a Theme:</span>
+			<div class="themeRoot">
+				<div id="extraFunBox" class="themePicker">
+					<div class="themeTitleDiv">
+						<div>
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-palette-fill" viewBox="0 0 16 16">
+								<path d="M12.433 10.07C14.133 10.585 16 11.15 16 8a8 8 0 1 0-8 8c1.996 0 1.826-1.504 1.649-3.08-.124-1.101-.252-2.237.351-2.92.465-.527 1.42-.237 2.433.07M8 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m4.5 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3M5 6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
+							</svg>
+							<span>Pick a Theme:</span>
+						</div>
+
+
+						<button id="bgToggle" class="bgToggle" role="switch" aria-checked="false">
+							<span class="bgTrack" aria-hidden="true"><span class="bgThumb"></span></span>
+							<span>Toggle BG effect</span>
+						</button>
 					</div>
 
 
-					<button id="bgToggle" class="bgToggle" role="switch" aria-checked="false">
-						<span class="bgTrack" aria-hidden="true"><span class="bgThumb"></span></span>
-						<span>Toggle BG effect</span>
-					</button>
-				</div>
 
+					<span class="themeIndicator" aria-hidden="true"></span>
+					{themes.map((t) => (
+						<button class="themeButton" data-theme={t.id} data-pick={t.id} aria-pressed="false">
+							<div class="themeWindow">
+								<span class="themeLine"></span>
+								<span class="themeLine"></span>
+								<span class="themeLine"></span>
+							</div>
+							<span class="themeName">{t.label}</span>
+						</button>
+					))}
 
+					<script>
 
-				<span class="themeIndicator" aria-hidden="true"></span>
-				{themes.map((t) => (
-					<button class="themeButton" data-theme={t.id} data-pick={t.id} aria-pressed="false">
-						<div class="themeWindow">
-							<span class="themeLine"></span>
-							<span class="themeLine"></span>
-							<span class="themeLine"></span>
-						</div>
-						<span class="themeName">{t.label}</span>
-					</button>
-				))}
+						//change the theme and set the local value for the user so it stays
+						const root = document.querySelector<HTMLElement>(".themeRoot")!;
+						const buttons = root.querySelectorAll<HTMLButtonElement>("[data-pick]");
+						const indicator = root.querySelector<HTMLElement>(".themeIndicator");
+						const picker = root.querySelector<HTMLElement>(".themePicker");
+						const KEY = "bgEffect";
+						const btn = document.getElementById("bgToggle")!;
 
-				<script>
+						//controlls the special bg effect
+						const isOn = () => 
+						{
+							try { return localStorage.getItem(KEY) === "on"; } catch { return false; }
+						};
 
-					//change the theme and set the local value for the user so it stays
-					const buttons = document.querySelectorAll<HTMLButtonElement>("[data-pick]");
-					const indicator = document.querySelector<HTMLElement>(".themeIndicator");
-					const picker = document.querySelector<HTMLElement>(".themePicker");
-					const KEY = "bgEffect";
-  					const btn = document.getElementById("bgToggle")!;
+						const show = (on: boolean) => btn.setAttribute("aria-checked", String(on));
+						show(isOn());
 
-					//controlls the special bg effect
-					const isOn = () => 
-					{
-						try { return localStorage.getItem(KEY) === "on"; } catch { return false; }
-					};
-
-					const show = (on: boolean) => btn.setAttribute("aria-checked", String(on));
-					show(isOn());
-
-					btn.addEventListener("click", () => 
-					{
-						const on = !isOn();
-						try { localStorage.setItem(KEY, on ? "on" : "off"); } catch {}
-						show(on);
-					});
-
-					//the theme stuff
-					//move the border around each theme
-					function moveIndicator(button: HTMLElement, animate = true) 
-					{
-						//"!" to indicate it will not be null
-						indicator!.classList.toggle("instant", !animate);
-						indicator!.style.width = `${button.offsetWidth}px`;
-						indicator!.style.height = `${button.offsetHeight}px`;
-						indicator!.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
-					}
-					
-					function applyTheme(theme:string, animate=true)
-					{
-						//add theme, set to local storage, apply to all buttons
-						document.documentElement.dataset.theme = theme;
-						localStorage.setItem("theme", theme);
-						buttons.forEach((b) => {
-							//select the theme and update it root wide, add this attribute to the button
-							//then move over the border indication smoothly with the animation
-							const selectedTheme = b.dataset.pick === theme;
-							b.setAttribute("aria-pressed", String(selectedTheme));
-							if(selectedTheme) {moveIndicator(b, animate)}
+						btn.addEventListener("click", () => 
+						{
+							const on = !isOn();
+							try { localStorage.setItem(KEY, on ? "on" : "off"); } catch {}
+							show(on);
 						});
-					}
 
-					//add in resize observerse so that way the theme indicator dynamically resizes
-					new ResizeObserver(() => 
-					{
-						const current = picker!.querySelector<HTMLElement>('[aria-pressed="true"]');
-						if (current) moveIndicator(current, false);
-					}).observe(picker!);
-
-
-					//add ability to change theme to each button, and then set it as theme, mocha as default
-					buttons.forEach((b) => b.addEventListener("click", () => 
-					{
-						const theme = b.dataset.pick!;
-						//add in smoothing in the transtion change for the whole site if possible
-						if (document.startViewTransition) 
+						//the theme stuff
+						//move the border around each theme
+						function moveIndicator(button: HTMLElement, animate = true) 
 						{
-							document.startViewTransition(() => applyTheme(theme));
-						} 
-						else 
-						{
-							applyTheme(theme);
+							//"!" to indicate it will not be null
+							indicator!.classList.toggle("instant", !animate);
+							indicator!.style.width = `${button.offsetWidth}px`;
+							indicator!.style.height = `${button.offsetHeight}px`;
+							indicator!.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
 						}
-					}));
+						
+						function applyTheme(theme:string, animate=true)
+						{
+							//add theme, set to local storage, apply to all buttons
+							document.documentElement.dataset.theme = theme;
+							localStorage.setItem("theme", theme);
+							buttons.forEach((b) => {
+								//select the theme and update it root wide, add this attribute to the button
+								//then move over the border indication smoothly with the animation
+								const selectedTheme = b.dataset.pick === theme;
+								b.setAttribute("aria-pressed", String(selectedTheme));
+								if(selectedTheme) {moveIndicator(b, animate)}
+							});
+						}
 
-					//initial application
-					applyTheme(document.documentElement.dataset.theme ?? "Midas");
+						//add in resize observerse so that way the theme indicator dynamically resizes
+						new ResizeObserver(() => 
+						{
+							const current = picker!.querySelector<HTMLElement>('[aria-pressed="true"]');
+							if (current) moveIndicator(current, false);
+						}).observe(picker!);
 
-				</script>
+
+						//add ability to change theme to each button, and then set it as theme, mocha as default
+						buttons.forEach((b) => b.addEventListener("click", () => 
+						{
+							const theme = b.dataset.pick!;
+							//add in smoothing in the transtion change for the whole site if possible
+							if (document.startViewTransition) 
+							{
+								document.startViewTransition(() => applyTheme(theme));
+							} 
+							else 
+							{
+								applyTheme(theme);
+							}
+						}));
+
+						//initial application
+						applyTheme(document.documentElement.dataset.theme ?? "Midas");
+
+					</script>
+				</div>
 			</div>
+
 
 			<div id="extraFunBox" class="clickMe">
 				<!--Actual button displaystuff -->
@@ -384,8 +397,115 @@ const themes = [
 				</div>
 			</div>
 
-			<div id="extraFunBox" class="midasCloudStatus">
-				midasCloudStatus
+			<div class="midasCloudStatus">
+
+				<div class="rackHeader">
+					<div class="rackTitle">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect x="3" y="3" width="18" height="7" rx="2" />
+						<rect x="3" y="14" width="18" height="7" rx="2" />
+						<line x1="7" y1="6.5" x2="7.01" y2="6.5" />
+						<line x1="7" y1="17.5" x2="7.01" y2="17.5" />
+						<line x1="11" y1="6.5" x2="17" y2="6.5" />
+						<line x1="11" y1="17.5" x2="17" y2="17.5" />
+						</svg>
+						<span>Homelab Setup</span>
+					</div>
+
+					<div class="rackMeta">
+						<span data-field="latency">— ms</span>
+						<span data-field="checked">checking…</span>
+					</div>
+				</div>
+
+			{RACK.map((node) => (
+				<div class="ServerRackNode" data-service={node.key}>
+				<div class="serverMetricsDiv">
+					<div class="uptimeDiv">
+					<span>Type:</span>
+					<span>{node.name}</span>
+					</div>
+					<div class="latencyDiv">
+					<span>Svc:</span>
+					<span>{node.service}</span>
+					</div>
+					<div class="uptimeDiv">
+					<span>State:</span>
+					<span data-field="state">checking…</span>
+					</div>
+				</div>
+
+				<div class="ServerLightsDiv" aria-hidden="true">
+					<span data-light="up" class="blinkingLightServer-On-Down"></span>
+					<span class="blinkingLightServer-Off"></span>
+					<span data-light="down" class="blinkingLightServer-Down-Down"></span>
+				</div>
+				</div>
+			))}
+
+				<script>
+				import { checkHomelabStatus } from "../tools/midascloudFetch";
+
+				const STALE_MINUTES = 15;
+
+				const UP_ON = "blinkingLightServer-On-Up";
+				const UP_OFF = "blinkingLightServer-On-Down";
+				const DOWN_ON = "blinkingLightServer-Down-Up";
+				const DOWN_OFF = "blinkingLightServer-Down-Down";
+
+				function setNode(nodeEl: HTMLElement, state: "up" | "down" | "unknown", text: string) {
+					const stateEl = nodeEl.querySelector<HTMLElement>('[data-field="state"]');
+					const upLight = nodeEl.querySelector<HTMLElement>('[data-light="up"]');
+					const downLight = nodeEl.querySelector<HTMLElement>('[data-light="down"]');
+
+					if (stateEl) stateEl.textContent = text;
+					if (upLight) upLight.className = state === "up" ? UP_ON : UP_OFF;
+					if (downLight) downLight.className = state === "down" ? DOWN_ON : DOWN_OFF;
+				}
+
+				async function updateRackStatus() {
+					const nodes = document.querySelectorAll<HTMLElement>(".ServerRackNode");
+
+					try {
+					const data = await checkHomelabStatus();
+
+					const minutesAgo = data?.checkedAt
+						? (Date.now() - new Date(data.checkedAt).getTime()) / 60_000
+						: Infinity;
+
+					if (!data || data.ok === null || minutesAgo > STALE_MINUTES) {
+						nodes.forEach((n) => setNode(n, "unknown", "no signal"));
+						return;
+					}
+
+					for (const nodeEl of nodes) {
+						const key = nodeEl.dataset.service;
+						const status = key ? data.services?.[key] : undefined;
+
+						if (status === "up") setNode(nodeEl, "up", "online");
+						else if (status === "down") setNode(nodeEl, "down", "offline");
+						else setNode(nodeEl, "unknown", "unknown");
+					}
+					} catch {
+					nodes.forEach((n) => setNode(n, "unknown", "no signal"));
+					}
+				}
+
+				updateRackStatus();
+				setInterval(() => {
+					if (document.visibilityState === "visible") updateRackStatus();
+				}, 3 * 60_000);
+
+
+				//header
+				const data = await checkHomelabStatus();
+				document.querySelector('[data-field="latency"]')!.textContent = `latency: ${data.latencyMs} ms`;
+				document.querySelector('[data-field="checked"]')!.textContent =
+					`last checked: ${new Date(data.checkedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+
+
+				</script>
 			</div>
 
 

@@ -16,7 +16,8 @@
     font-size: 42px;
     font-family: "Terminus";
     font-weight: 600;
-    color: var(--color-text)
+    color: var(--color-text);
+    white-space: pre-line;
 }
 
 .cursor
@@ -33,3 +34,12 @@
 {
     opacity: 0;
 }
+
+.errorText
+{
+    font-size: 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--text);
+    white-space: pre-line;
+}  

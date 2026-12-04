@@ -232,6 +232,9 @@ html.constellating
     background: color-mix(in srgb, var(--bg) 10%, transparent);
     backdrop-filter: blur(10px);
     height: 60px;
+    /* margin-left: clamp(60px, 10vw, 140px);
+    margin-right: clamp(60px, 10vw, 140px); */
+
 }
 
 .navlink {
@@ -249,10 +252,6 @@ html.constellating
     font-family: "JetBrains Mono", monospace;
 }
 
-@media (max-width: 800px)
-{
-  .navlink {visibility: collapse;}
-}
 
 .marginDiv{
     flex: 0 0 8%;
@@ -409,5 +408,191 @@ html.constellating
     font-size: 14px;
     font-weight: bold;
 }
+
+
+
+
+.menuButton { display: none; }
+
+
+
+@media (max-width: 768px) 
+{
+  .navlink { display: none; }
+  .menuButton
+  { 
+    background: none;
+    border: none;
+    display: flex;
+    cursor: pointer;
+  }
+  .burgerSvg
+  {
+      width: 24px;
+      height: 24px;
+      color: var(--text);
+      transition: transform 0.2s ease-in-out, color 0.2s ease-in;
+  }
+  .menuButton:hover .burgerSvg
+  {
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+      transform: scale(1.1);
+  }
+}
+
+@keyframes slideInLeft
+{
+    from { opacity: 0; transform: translateX(100%); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn
+{
+    from {opacity: 0;}
+    to {opacity: 1; }
+}
+.sidePanelDiv-hidden
+{
+    display: none;
+}
+.sidePanelDiv-shown
+{
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 18rem;
+    max-width: 85vw;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--pc-terminal);
+    z-index: 20;
+    animation: slideInLeft 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+}
+.blurBG-hidden
+{
+  display: none;
+}
+.blurBG
+{
+  position: fixed;
+  z-index: 19;
+  background: color-mix(in srgb, var(--bg) 10%, transparent);
+  backdrop-filter: blur(10px);
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in-out forwards;
+
+
+}
+
+
+.sideTitle
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: solid 2px var(--pc-border);
+  margin: 10px;
+}
+.sideTitle span
+{
+  padding: 10px;
+  margin-left: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: bold;
+  font-size: 20px;
+}
+.sidePanelCloseButton
+{
+  margin-right: 30px;
+  background: none;
+  cursor: pointer;
+  border: none;
+}
+.sidePanelCloseButton svg
+{
+  width: 24px;
+  height: 24px;
+  color: (--text);
+  transition: transform 0.2s ease-in, color 0.2s ease-in;
+}
+.sidePanelCloseButton:hover svg
+{
+  color: var(--accent);
+  transform: scale(1.1);
+}
+
+.sideMainContent
+{
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: left;
+  border-bottom: solid 1px var(--pc-border);
+  margin: 10px;
+  padding-bottom: 10px;
+
+}
+.SideNavLink 
+{
+    color: #CCD5F4;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    text-decoration: none;
+    margin: 5px 15px 5px 15px;
+    transition: transform 0.2s ease-in-out;
+    padding: 5px;
+    border-radius: 10px;
+}
+.SideNavLink:hover 
+{
+    color: var(--color-text);
+    text-decoration: underline;
+    transform: scale(1.05); 
+    font-family: "JetBrains Mono", monospace;
+    background-color: var(--pc-stage);
+    border: solid 1px var(--pc-border);
+}
+
+.sideExtraContent
+{
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: left;
+  border-bottom: solid 1px var(--pc-border);
+  margin: 10px;
+  padding-bottom: 10px;
+
+}
+.sideDescripter
+{
+  color:var(--muted-dark);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+}
+#moreNavLink 
+{
+  cursor: pointer;
+}
+
+.sideThemePicker
+{
+  margin: 10px;
+  border-bottom: solid 2px var(--pc-border);
+  padding-bottom: 10px;
+}
+
+
+
 
 

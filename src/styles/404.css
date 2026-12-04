@@ -1,0 +1,108 @@
+.Terminal404
+{
+    width: min(1200px, 100% - 2rem);
+    margin-inline: auto;
+    margin-top: clamp(40px, 10vw, 120px);
+    margin-bottom: clamp(40px, 10vw, 120px);
+}
+
+.titleDiv
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    padding: 3rem;
+
+}
+
+.errorType
+{
+    color: var(--accent);
+    padding-right: 20px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 64px;
+    font-weight: bold;
+    border-right: solid 4px var(--pc-border);
+}
+
+.titleSupplementDiv
+{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-left: 10px;
+    padding: 5px;
+}
+.errorText1
+{
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 32px;
+    font-weight: bold;
+}
+.errorText2
+{
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.BlackBoxDiv
+{
+    padding: 1rem;
+    margin-left: 3rem;
+    margin-right: 3rem;
+    margin-bottom: 3rem;
+    background-color: var(--bg);
+    border-radius: 10px;
+    border: solid 1px var(--pc-border);
+}
+.centerSpan
+{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    color: var(--muted-dark);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.centeringDiv
+{
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: left;
+}
+.goBackToIndex
+{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--footer);
+    background-color: var(--accent);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    max-width: 20rem;
+    padding: 10px;
+    border-radius: 10px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease-out, filter 0.2s ease-out;
+    
+}
+
+.goBackToIndex:hover
+{
+    transform: scale(1.025);
+    filter: brightness(0.85);
+}
