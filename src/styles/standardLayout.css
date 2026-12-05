@@ -592,6 +592,112 @@ html.constellating
   padding-bottom: 10px;
 }
 
+/*Copy over theme stuff since I am too lazy to make component*/
+.themePicker
+{
+    grid-area: themePicker;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: auto repeat(3, 1fr);
+    gap: 0.4rem;
+    position: relative;
+
+}
+.themeTitleDiv
+{
+    grid-column: 1 / -1;
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+.themeTitleDiv svg
+{
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    margin-right: 10px;
+}
+.themeIndicator
+{
+    z-index: 10;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 3px solid var(--accent);
+    border-radius: 10px;
+    pointer-events: none;
+    transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.7s ease;  
+}
+.themeIndicator.instant { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .themeIndicator { transition: none; }
+}
+.themeButton 
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.4rem;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--pc-border);
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s ease-out;
+}
+.themeButton:hover
+{
+    transform: scale(1.05);
+}
+
+
+.themeWindow
+{
+    padding: 0.3rem;
+    border: 2px solid var(--pc-border);
+    background: var(--pc-terminal);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.themeLine 
+{
+  display: block;
+  height: 5px;
+  margin-top: 2px ;
+  border-radius: 999px;
+}
+.themeLine:nth-child(1) 
+{ 
+    width: 70%; background: var(--accent); 
+}
+.themeLine:nth-child(2) 
+{ 
+    width: 45%; background: var(--color-text); 
+}
+.themeLine:nth-child(3) 
+{ 
+    width: 85%; background: var(--muted-dark); 
+}
+.themeName
+{
+    margin-top: 10px;
+}
+
 
 
 

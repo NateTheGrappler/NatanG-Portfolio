@@ -3,6 +3,7 @@ import "../styles/standardLayout.css"
 import DirPath from "../components/DirPath.astro"
 import  Constellation  from "../components/Constellation.astro";
 import { checkHomelabStatus } from "../tools/midascloudFetch";
+import { ClientRouter } from "astro:transitions";
 
 const homelabData = await checkHomelabStatus();
 
@@ -29,17 +30,23 @@ const themes = [
 		<meta name="generator" content={Astro.generator} />
 		<title>Natan Guzinski</title>
 
+        <!--Enable the client router for smoother transitions -->
+        <ClientRouter />
+
         <!--Get the saved theme from user so it sticks between routes -->
           <script is:inline>
-            try 
-            {
-                document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "midas";
-            } 
-            catch 
-            {
-                document.documentElement.dataset.theme = "midas";
-            }
+            document.addEventListener("astro:page-load", () => {
+                try 
+                {
+                    document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "midas";
+                } 
+                catch 
+                {
+                    document.documentElement.dataset.theme = "midas";
+                }
+            })
         </script>
+
 	</head>
 
     <body>
@@ -89,63 +96,66 @@ const themes = [
 
                 </div>
                 <script>
-                    // everything is looked up INSIDE the side panel, so it never touches the index picker
-                    const root = document.querySelector<HTMLElement>(".sideThemePicker")!;
-                    const sideButtons = root.querySelectorAll<HTMLButtonElement>("[data-pick]");
-                    const sideIndicator = root.querySelector<HTMLElement>(".themeIndicator")!;
-                    const sidePicker = root.querySelector<HTMLElement>(".themePicker")!;
+                    document.addEventListener("astro:page-load", () => {
+                        // everything is looked up INSIDE the side panel, so it never touches the index picker
+                        const root = document.querySelector<HTMLElement>(".sideThemePicker")!;
+                        const sideButtons = root.querySelectorAll<HTMLButtonElement>("[data-pick]");
+                        const sideIndicator = root.querySelector<HTMLElement>(".themeIndicator")!;
+                        const sidePicker = root.querySelector<HTMLElement>(".themePicker")!;
 
-                    function moveSideIndicator(button: HTMLElement, animate = true) {
-                        sideIndicator.classList.toggle("instant", !animate);
-                        sideIndicator.style.width = `${button.offsetWidth}px`;
-                        sideIndicator.style.height = `${button.offsetHeight}px`;
-                        sideIndicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
-                    }
-
-                    let highlighted = "";
-
-                    function highlightSide(theme: string, animate = true) {
-                    if (theme === highlighted) return;
-                    highlighted = theme;
-
-                    sideButtons.forEach((b) => {
-                        const selected = b.dataset.pick === theme;
-                        b.setAttribute("aria-pressed", String(selected));
-                        if (selected) moveSideIndicator(b, animate);
-                    });
-                    }
-
-                    function applySideTheme(theme: string) {
-                        document.documentElement.dataset.theme = theme;
-                        localStorage.setItem("theme", theme);
-                        highlightSide(theme);
-                    }
-
-                    sideButtons.forEach((b) =>
-                        b.addEventListener("click", () => {
-                        const theme = b.dataset.pick!;
-                        if (document.startViewTransition) {
-                            document.startViewTransition(() => applySideTheme(theme));
-                        } else {
-                            applySideTheme(theme);
+                        function moveSideIndicator(button: HTMLElement, animate = true) {
+                            sideIndicator.classList.toggle("instant", !animate);
+                            sideIndicator.style.width = `${button.offsetWidth}px`;
+                            sideIndicator.style.height = `${button.offsetHeight}px`;
+                            sideIndicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
                         }
-                        })
-                    );
 
-                    // the panel starts hidden (zero size), so re-measure when it opens or resizes
-                    new ResizeObserver(() => {
-                        const current = sidePicker.querySelector<HTMLElement>('[aria-pressed="true"]');
-                        if (current) moveSideIndicator(current, false);
-                    }).observe(sidePicker);
+                        let highlighted = "";
 
-                    // keep this picker in sync when the theme is changed somewhere else (like the index picker)
-                    new MutationObserver(() =>
-                        highlightSide(document.documentElement.dataset.theme ?? "Midas", false)
-                    ).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-                    
-                    highlightSide(document.documentElement.dataset.theme ?? "Midas", false);
+                        function highlightSide(theme: string, animate = true) {
+                        if (theme === highlighted) return;
+                        highlighted = theme;
 
-                    
+                        sideButtons.forEach((b) => {
+                            const selected = b.dataset.pick === theme;
+                            b.setAttribute("aria-pressed", String(selected));
+                            if (selected) moveSideIndicator(b, animate);
+                        });
+                        }
+
+                        function applySideTheme(theme: string) {
+                            document.documentElement.dataset.theme = theme;
+                            localStorage.setItem("theme", theme);
+                            highlightSide(theme);
+                        }
+
+                        sideButtons.forEach((b) =>
+                            b.addEventListener("click", () => {
+                            const theme = b.dataset.pick!;
+                            if (document.startViewTransition) {
+                                document.startViewTransition(() => applySideTheme(theme));
+                            } else {
+                                applySideTheme(theme);
+                            }
+                            })
+                        );
+
+                        // the panel starts hidden (zero size), so re-measure when it opens or resizes
+                        new ResizeObserver(() => {
+                            const current = sidePicker.querySelector<HTMLElement>('[aria-pressed="true"]');
+                            if (current) moveSideIndicator(current, false);
+                        }).observe(sidePicker);
+
+                        // keep this picker in sync when the theme is changed somewhere else (like the index picker)
+                        new MutationObserver(() =>
+                            highlightSide(document.documentElement.dataset.theme ?? "Midas", false)
+                        ).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+                        
+                        highlightSide(document.documentElement.dataset.theme ?? "Midas", false);
+
+                        
+                    })
+
                 </script>
             </div>
 
@@ -192,6 +202,7 @@ const themes = [
            <div class="marginDiv"></div>
 
            <script>
+            document.addEventListener("astro:page-load", () => {
                 const menuButton = document.querySelector<HTMLButtonElement>(".menuButton");
                 const closeSideBarButton = document.querySelector<HTMLButtonElement>(".sidePanelCloseButton");
                 const moreNavLink = document.getElementById("moreNavLink");
@@ -221,6 +232,8 @@ const themes = [
                 menuButton?.addEventListener("click", () => changeSideBar());
                 closeSideBarButton?.addEventListener("click", () => changeSideBar());
                 moreNavLink?.addEventListener("click", () => changeSideBar());
+            })
+
            </script>
 
         </nav>
@@ -283,11 +296,16 @@ const themes = [
                     </a>
                     
                     <script>
-                        //just fetch the viewcount update from the api and then set the increment
-                        import { setViewCount } from "../tools/siteViewCount";
-                        const viewCount = await setViewCount();
+                    import { setViewCount } from "../tools/siteViewCount";
+
+                    document.addEventListener("astro:page-load", async () => {
                         const spanElement = document.querySelector(".ViewCount");
-                        spanElement!.textContent = viewCount === null ? ("∞ views") : (viewCount.toLocaleString() + " views");
+                        if (!spanElement) return;
+
+                        const viewCount = await setViewCount();
+                        spanElement.textContent =
+                        viewCount === null ? "∞ views" : `${viewCount.toLocaleString()} views`;
+                    });
                     </script>
                     
                 </div>

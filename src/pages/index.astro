@@ -126,8 +126,8 @@ const themes = [
 
 			<!--The Featured Projects Here -->
 			<div class="ProjectCardsDiv">
-				<ProjectCard id="oli-nat"/>
-				<ProjectCard id="midascloud"/>
+				<ProjectCard renderBottom={true} id="oli-nat"/>
+				<ProjectCard renderBottom={true} id="midascloud"/>
 
 			</div>
 
@@ -170,81 +170,83 @@ const themes = [
 					))}
 
 					<script>
+						document.addEventListener("astro:page-load", async () => {
+							//change the theme and set the local value for the user so it stays
+							const root = document.querySelector<HTMLElement>(".themeRoot")!;
+							const buttons = root.querySelectorAll<HTMLButtonElement>("[data-pick]");
+							const indicator = root.querySelector<HTMLElement>(".themeIndicator");
+							const picker = root.querySelector<HTMLElement>(".themePicker");
+							const KEY = "bgEffect";
+							const btn = document.getElementById("bgToggle")!;
 
-						//change the theme and set the local value for the user so it stays
-						const root = document.querySelector<HTMLElement>(".themeRoot")!;
-						const buttons = root.querySelectorAll<HTMLButtonElement>("[data-pick]");
-						const indicator = root.querySelector<HTMLElement>(".themeIndicator");
-						const picker = root.querySelector<HTMLElement>(".themePicker");
-						const KEY = "bgEffect";
-						const btn = document.getElementById("bgToggle")!;
+							//controlls the special bg effect
+							const isOn = () => 
+							{
+								try { return localStorage.getItem(KEY) === "on"; } catch { return false; }
+							};
 
-						//controlls the special bg effect
-						const isOn = () => 
-						{
-							try { return localStorage.getItem(KEY) === "on"; } catch { return false; }
-						};
+							const show = (on: boolean) => btn.setAttribute("aria-checked", String(on));
+							show(isOn());
 
-						const show = (on: boolean) => btn.setAttribute("aria-checked", String(on));
-						show(isOn());
-
-						btn.addEventListener("click", () => 
-						{
-							const on = !isOn();
-							try { localStorage.setItem(KEY, on ? "on" : "off"); } catch {}
-							show(on);
-						});
-
-						//the theme stuff
-						//move the border around each theme
-						function moveIndicator(button: HTMLElement, animate = true) 
-						{
-							//"!" to indicate it will not be null
-							indicator!.classList.toggle("instant", !animate);
-							indicator!.style.width = `${button.offsetWidth}px`;
-							indicator!.style.height = `${button.offsetHeight}px`;
-							indicator!.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
-						}
-						
-						function applyTheme(theme:string, animate=true)
-						{
-							//add theme, set to local storage, apply to all buttons
-							document.documentElement.dataset.theme = theme;
-							localStorage.setItem("theme", theme);
-							buttons.forEach((b) => {
-								//select the theme and update it root wide, add this attribute to the button
-								//then move over the border indication smoothly with the animation
-								const selectedTheme = b.dataset.pick === theme;
-								b.setAttribute("aria-pressed", String(selectedTheme));
-								if(selectedTheme) {moveIndicator(b, animate)}
+							btn.addEventListener("click", () => 
+							{
+								const on = !isOn();
+								try { localStorage.setItem(KEY, on ? "on" : "off"); } catch {}
+								show(on);
 							});
-						}
 
-						//add in resize observerse so that way the theme indicator dynamically resizes
-						new ResizeObserver(() => 
-						{
-							const current = picker!.querySelector<HTMLElement>('[aria-pressed="true"]');
-							if (current) moveIndicator(current, false);
-						}).observe(picker!);
-
-
-						//add ability to change theme to each button, and then set it as theme, mocha as default
-						buttons.forEach((b) => b.addEventListener("click", () => 
-						{
-							const theme = b.dataset.pick!;
-							//add in smoothing in the transtion change for the whole site if possible
-							if (document.startViewTransition) 
+							//the theme stuff
+							//move the border around each theme
+							function moveIndicator(button: HTMLElement, animate = true) 
 							{
-								document.startViewTransition(() => applyTheme(theme));
-							} 
-							else 
-							{
-								applyTheme(theme);
+								//"!" to indicate it will not be null
+								indicator!.classList.toggle("instant", !animate);
+								indicator!.style.width = `${button.offsetWidth}px`;
+								indicator!.style.height = `${button.offsetHeight}px`;
+								indicator!.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
 							}
-						}));
+							
+							function applyTheme(theme:string, animate=true)
+							{
+								//add theme, set to local storage, apply to all buttons
+								document.documentElement.dataset.theme = theme;
+								localStorage.setItem("theme", theme);
+								buttons.forEach((b) => {
+									//select the theme and update it root wide, add this attribute to the button
+									//then move over the border indication smoothly with the animation
+									const selectedTheme = b.dataset.pick === theme;
+									b.setAttribute("aria-pressed", String(selectedTheme));
+									if(selectedTheme) {moveIndicator(b, animate)}
+								});
+							}
 
-						//initial application
-						applyTheme(document.documentElement.dataset.theme ?? "Midas");
+							//add in resize observerse so that way the theme indicator dynamically resizes
+							new ResizeObserver(() => 
+							{
+								const current = picker!.querySelector<HTMLElement>('[aria-pressed="true"]');
+								if (current) moveIndicator(current, false);
+							}).observe(picker!);
+
+
+							//add ability to change theme to each button, and then set it as theme, mocha as default
+							buttons.forEach((b) => b.addEventListener("click", () => 
+							{
+								const theme = b.dataset.pick!;
+								//add in smoothing in the transtion change for the whole site if possible
+								if (document.startViewTransition) 
+								{
+									document.startViewTransition(() => applyTheme(theme));
+								} 
+								else 
+								{
+									applyTheme(theme);
+								}
+							}));
+
+							//initial application
+							applyTheme(document.documentElement.dataset.theme ?? "Midas");
+
+						})
 
 					</script>
 				</div>
@@ -269,60 +271,63 @@ const themes = [
 				<!--Add the cloudflare wrangler worker in a script tag because localstorage is undefined while in dev -->
 				<script>
 					import { getButtonCount, updateButtonCount } from "../tools/buttonBackend";
+					document.addEventListener("astro:page-load", async () => {
+						const totalEl = document.getElementById("total")!;
+						const mineEl = document.getElementById("mine")!;
+						const parentDiv = document.querySelector(".clickMe");
 
-					const totalEl = document.getElementById("total")!;
-					const mineEl = document.getElementById("mine")!;
-					const parentDiv = document.querySelector(".clickMe");
+						function spawnPlusOne()
+						{
+							//create the span holding the "+1" with all the good styles from it
+							const userElement = document.createElement("span");
+							userElement.className = "plusOneUser";
+							userElement.textContent = "+1"
+							userElement.setAttribute("aria-hidden", "true");
 
-					function spawnPlusOne()
-					{
-						//create the span holding the "+1" with all the good styles from it
-						const userElement = document.createElement("span");
-						userElement.className = "plusOneUser";
-						userElement.textContent = "+1"
-						userElement.setAttribute("aria-hidden", "true");
+							const globalElement = document.createElement("span");
+							globalElement.className = "plusOneGlobal";
+							globalElement.textContent = "+1"
+							globalElement.setAttribute("aria-hidden", "true");
 
-						const globalElement = document.createElement("span");
-						globalElement.className = "plusOneGlobal";
-						globalElement.textContent = "+1"
-						globalElement.setAttribute("aria-hidden", "true");
+							//slightly different locations each time
+							userElement.style.left = `${70 + Math.random() * 20}%`;
+							globalElement.style.left = `${20 + Math.random() * 20}%`;
 
-						//slightly different locations each time
-						userElement.style.left = `${70 + Math.random() * 20}%`;
-						globalElement.style.left = `${20 + Math.random() * 20}%`;
+							//append to the button click container and then remove it once animation is one
+							parentDiv!.appendChild(userElement);
+							parentDiv!.appendChild(globalElement);
+							userElement.addEventListener("animationend", () => userElement.remove());
+							globalElement.addEventListener("animationend", () => globalElement.remove());
+						}
 
-						//append to the button click container and then remove it once animation is one
-						parentDiv!.appendChild(userElement);
-						parentDiv!.appendChild(globalElement);
-						userElement.addEventListener("animationend", () => userElement.remove());
-						globalElement.addEventListener("animationend", () => globalElement.remove());
-					}
+						function show(counts: { total: number; mine: number }) 
+						{
+							spawnPlusOne();
+							totalEl.textContent = String(counts.total);
+							mineEl.textContent = String(counts.mine);
+						}
+						
+						//get the click amounts on each render
+						try 
+						{
+							show(await getButtonCount());
+						} 
+						catch 
+						{
+							totalEl.textContent = "—";
+							mineEl.textContent = "—";
+						}
 
-					function show(counts: { total: number; mine: number }) 
-					{
-						spawnPlusOne();
-						totalEl.textContent = String(counts.total);
-						mineEl.textContent = String(counts.mine);
-					}
-					
-					//get the click amounts on each render
-					try 
-					{
-						show(await getButtonCount());
-					} 
-					catch 
-					{
-						totalEl.textContent = "—";
-						mineEl.textContent = "—";
-					}
+						//update database count on user click
+						document.getElementById("clickMeButton")!.addEventListener("click", async () => {
+							show(await updateButtonCount());
+						});
 
-					//update database count on user click
-					document.getElementById("clickMeButton")!.addEventListener("click", async () => {
-						show(await updateButtonCount());
-					});
+						//----spawning in extra little +1 whenever a button is clicked"----//
+						
+					})
 
-					//----spawning in extra little +1 whenever a button is clicked"----//
-					
+
 				</script>
 			</div>
 
@@ -446,63 +451,66 @@ const themes = [
 
 				<script>
 				import { checkHomelabStatus } from "../tools/midascloudFetch";
+				document.addEventListener("astro:page-load", async () => {
+					const STALE_MINUTES = 15;
 
-				const STALE_MINUTES = 15;
+					const UP_ON = "blinkingLightServer-On-Up";
+					const UP_OFF = "blinkingLightServer-On-Down";
+					const DOWN_ON = "blinkingLightServer-Down-Up";
+					const DOWN_OFF = "blinkingLightServer-Down-Down";
 
-				const UP_ON = "blinkingLightServer-On-Up";
-				const UP_OFF = "blinkingLightServer-On-Down";
-				const DOWN_ON = "blinkingLightServer-Down-Up";
-				const DOWN_OFF = "blinkingLightServer-Down-Down";
+					function setNode(nodeEl: HTMLElement, state: "up" | "down" | "unknown", text: string) {
+						const stateEl = nodeEl.querySelector<HTMLElement>('[data-field="state"]');
+						const upLight = nodeEl.querySelector<HTMLElement>('[data-light="up"]');
+						const downLight = nodeEl.querySelector<HTMLElement>('[data-light="down"]');
 
-				function setNode(nodeEl: HTMLElement, state: "up" | "down" | "unknown", text: string) {
-					const stateEl = nodeEl.querySelector<HTMLElement>('[data-field="state"]');
-					const upLight = nodeEl.querySelector<HTMLElement>('[data-light="up"]');
-					const downLight = nodeEl.querySelector<HTMLElement>('[data-light="down"]');
+						if (stateEl) stateEl.textContent = text;
+						if (upLight) upLight.className = state === "up" ? UP_ON : UP_OFF;
+						if (downLight) downLight.className = state === "down" ? DOWN_ON : DOWN_OFF;
+					}
 
-					if (stateEl) stateEl.textContent = text;
-					if (upLight) upLight.className = state === "up" ? UP_ON : UP_OFF;
-					if (downLight) downLight.className = state === "down" ? DOWN_ON : DOWN_OFF;
-				}
+					async function updateRackStatus() {
+						const nodes = document.querySelectorAll<HTMLElement>(".ServerRackNode");
 
-				async function updateRackStatus() {
-					const nodes = document.querySelectorAll<HTMLElement>(".ServerRackNode");
+						try {
+						const data = await checkHomelabStatus();
 
-					try {
-					const data = await checkHomelabStatus();
+						const minutesAgo = data?.checkedAt
+							? (Date.now() - new Date(data.checkedAt).getTime()) / 60_000
+							: Infinity;
 
-					const minutesAgo = data?.checkedAt
-						? (Date.now() - new Date(data.checkedAt).getTime()) / 60_000
-						: Infinity;
+						if (!data || data.ok === null || minutesAgo > STALE_MINUTES) {
+							nodes.forEach((n) => setNode(n, "unknown", "no signal"));
+							return;
+						}
 
-					if (!data || data.ok === null || minutesAgo > STALE_MINUTES) {
+						for (const nodeEl of nodes) {
+							const key = nodeEl.dataset.service;
+							const status = key ? data.services?.[key] : undefined;
+
+							if (status === "up") setNode(nodeEl, "up", "online");
+							else if (status === "down") setNode(nodeEl, "down", "offline");
+							else setNode(nodeEl, "unknown", "unknown");
+						}
+						} catch {
 						nodes.forEach((n) => setNode(n, "unknown", "no signal"));
-						return;
+						}
 					}
 
-					for (const nodeEl of nodes) {
-						const key = nodeEl.dataset.service;
-						const status = key ? data.services?.[key] : undefined;
-
-						if (status === "up") setNode(nodeEl, "up", "online");
-						else if (status === "down") setNode(nodeEl, "down", "offline");
-						else setNode(nodeEl, "unknown", "unknown");
-					}
-					} catch {
-					nodes.forEach((n) => setNode(n, "unknown", "no signal"));
-					}
-				}
-
-				updateRackStatus();
-				setInterval(() => {
-					if (document.visibilityState === "visible") updateRackStatus();
-				}, 3 * 60_000);
+					updateRackStatus();
+					setInterval(() => {
+						if (document.visibilityState === "visible") updateRackStatus();
+					}, 3 * 60_000);
 
 
-				//header
-				const data = await checkHomelabStatus();
-				document.querySelector('[data-field="latency"]')!.textContent = `latency: ${data.latencyMs} ms`;
-				document.querySelector('[data-field="checked"]')!.textContent =
-					`last checked: ${new Date(data.checkedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+					//header
+					const data = await checkHomelabStatus();
+					document.querySelector('[data-field="latency"]')!.textContent = `latency: ${data.latencyMs} ms`;
+					document.querySelector('[data-field="checked"]')!.textContent =
+						`last checked: ${new Date(data.checkedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+
+
+				})
 
 
 				</script>

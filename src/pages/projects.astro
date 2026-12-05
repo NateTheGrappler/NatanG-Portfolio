@@ -23,7 +23,7 @@ const allProjects = (await getCollection('projects', ({ data }) => data))
 
         <div class ="allProjectsDiv">
             {allProjects.map((c) => 
-                <ProjectCard id = {c.id}/>
+                <ProjectCard renderBottom={true} id = {c.id}/>
             )}
         </div>
 

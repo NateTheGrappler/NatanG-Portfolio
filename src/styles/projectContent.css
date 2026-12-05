@@ -1,0 +1,227 @@
+.headerDiv
+{
+    width: min(700px, 100% - 2rem);
+    margin-inline: auto;
+    margin-top: clamp(40px, 10vw, 80px);
+    display: flex;
+    flex-direction: column;
+}
+
+.headerContentDiv
+{
+    width: min(700px, 100% - 2rem);
+    margin-inline: auto;
+    padding: 10px;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: left;
+    border-bottom: solid 1px var(--pc-border);
+    padding-bottom: 20px;
+}
+.projectTitle
+{
+    font-size: 32px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--accent)
+}
+.projectDateIcon
+{
+    width: 16px;
+    height: 16px;
+    color: var(--muted-dark);
+    margin-right: 8px;
+}
+.projectDate
+{
+    font-size: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--muted-dark)
+}
+
+.tags
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+
+}
+.tags li
+{
+    font-family: system-ui;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    color: var(--tag-color);
+    background: color-mix(in srgb, var(--tag-bg) 50%, transparent);
+}
+
+.redirectDiv
+{
+    display: flex;
+    flex-direction: row;
+}
+.githubRedirect
+{
+    font-size: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: transform 0.2s ease-in, color 0.2s ease-in;
+}
+.githubIcon
+{
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    margin-right: 8px;
+    transition: transform 0.2s ease-in, color 0.2s ease-in;
+
+}
+.sep
+{
+    font-size: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--muted-dark);
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+.githubRedirect:hover
+{
+    color: var(--accent);
+    transform: scale(1.05);
+}
+.githubRedirect:hover .githubIcon
+{
+    color: var(--accent);
+    transform: scale(1.05);
+}
+
+
+
+
+.projectContent 
+{
+  max-width: 80ch;
+  margin: 3rem auto 4rem;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.projectContent h2 {
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--pc-border);
+  font-family: "Terminus", "JetBrains Mono", monospace;
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+.projectContent h2::before {
+  content: "## ";
+  color: var(--muted-dark);
+}
+
+.projectContent h3 {
+  margin: 2rem 0 0.75rem;
+  font-family: "Terminus", "JetBrains Mono", monospace;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.projectContent h3::before {
+  content: "### ";
+  color: var(--muted-dark);
+}
+
+.projectContent p { margin: 0 0 1rem; }
+.projectContent strong { color: var(--text); }
+
+.projectContent a {
+  color: var(--accent);
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+.projectContent a:hover { text-decoration-style: solid; }
+
+.projectContent ul,
+.projectContent ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.projectContent li { margin: 0.25rem 0; }
+.projectContent li::marker { color: var(--accent); }
+
+.projectContent img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.projectContent hr {
+  border: none;
+  border-top: 1px dashed var(--pc-border);
+  margin: 2.5rem 0;
+}
+
+.projectContent :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--pc-border);
+  background: var(--pc-terminal);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88em;
+  color: var(--pc-title);
+}
+
+.projectContent pre {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--pc-border);
+  background: var(--pc-terminal) !important;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.projectContent pre code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.projectContent table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.projectContent th,
+.projectContent td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--pc-border);
+  text-align: left;
+  vertical-align: top;
+}
+.projectContent th {
+  background: var(--pc-terminal);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  white-space: nowrap;
+}
+.projectContent td code { white-space: nowrap; }
+
+.projectContent video 
+{
+  display: block;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--pc-border);
+}

@@ -7,6 +7,7 @@ import { tagColors } from '../tools/tagColors';
 interface Props 
 {
     id: string;
+    renderBottom: boolean;
 }
 
 //load in data from the markdown files
@@ -28,7 +29,7 @@ const [repoData, contributors, starCount, languageInformation] = await Promise.a
 
 
 ---
-<a href={"/projects/" + Astro.props.id} class="projectCard">
+<a href={"/projects/" + Astro.props.id} class="projectCard" transition:name={`project-${project.id}`}>
 
     <!--This is the terminal like image, as well as text, languages, all the fun visual stuff -->
     <div class="projectCardBackground">
@@ -58,6 +59,7 @@ const [repoData, contributors, starCount, languageInformation] = await Promise.a
                 {terminalDesc}
             </div>
 
+
             <div class="TerminalBottom">
                 {contributors.length > 0 && (
                     <ul class="avatars">
@@ -85,18 +87,24 @@ const [repoData, contributors, starCount, languageInformation] = await Promise.a
     </div>
 
     <!--This holds the things like the tags, the creator, and the description -->
-    <div class="descriptionDiv">
-        <h3>{title}</h3>
-        <p class="desc">{description}</p>
-        <ul class="tags">
-            {tags.map((t) => 
-            <li 
-                style={tagColors[t] 
-                ? `--tag-color: ${tagColors[t].foreground}; --tag-bg: ${tagColors[t].background};` 
-                : undefined}> {t}
-            </li>)}
-        </ul>
-    </div>
+    {Astro.props.renderBottom ? (
+        <div class="descriptionDiv">
+            <h3>{title}</h3>
+            <p class="desc">{description}</p>
+            <ul class="tags">
+                {tags.map((t) => 
+                <li 
+                    style={tagColors[t] 
+                    ? `--tag-color: ${tagColors[t].foreground}; --tag-bg: ${tagColors[t].background};` 
+                    : undefined}> {t}
+                </li>)}
+            </ul>
+        </div>
+    ) : (
+        <>
+        </>
+    )}
+
     
 </a>
 

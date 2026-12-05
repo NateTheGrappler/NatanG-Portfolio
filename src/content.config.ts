@@ -13,6 +13,8 @@ const githubProjectsCollection = defineCollection
         terminalDesc: z.string(),
         description: z.string(),
         tags: z.array(z.string()).default([]),
+        date: z.string(),
+        website: z.string(),
         featured: z.boolean().default(false),
         order: z.number().default(99),
     }),
