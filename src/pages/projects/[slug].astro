@@ -6,7 +6,7 @@ import type { GetStaticPaths } from "astro";
 
 import { getCollection, render } from "astro:content";
 import Standard from "../../layouts/Standard.astro";
-import { property } from "astro:schema";
+import { describe, property } from "astro:schema";
 import ProjectCard from "../../components/ProjectCard.astro";
 import "../../styles/projectContent.css";
 import { tagColors } from '../../tools/tagColors';
@@ -31,7 +31,7 @@ const { title, description, tags, repo, date, website } = project.data;
 ---
 
 
-<Standard>
+<Standard title={title} description={description} image={website}>
 
     <div>
         <div class="headerDiv">
