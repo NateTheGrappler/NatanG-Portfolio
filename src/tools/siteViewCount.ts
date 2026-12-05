@@ -1,8 +1,6 @@
 //store in session storage if the person has visted the site
 //if they havent add their view to the counter, otherwise skip
 
-const BASE = `https://portfolio-worker.guzinskinatan.workers.dev`
-
 export async function setViewCount(): Promise<number | null>
 {
     try
@@ -12,7 +10,7 @@ export async function setViewCount(): Promise<number | null>
         if(shouldCount) { sessionStorage.setItem("viewCounted", "1")}
 
         //make the fetch call based on if we should update the count or not
-        const response = await fetch(`${BASE}/views`, {
+        const response = await fetch(`${import.meta.env.PUBLIC_API_KEY}/views`, {
             method: shouldCount ? "POST" : "GET"
         });
 

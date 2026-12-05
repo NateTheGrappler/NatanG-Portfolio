@@ -2,7 +2,7 @@ export async function checkHomelabStatus()
 {
     try
     {
-        const response = await fetch(`https://portfolio-worker.guzinskinatan.workers.dev/status`, 
+        const response = await fetch(`${import.meta.env.PUBLIC_API_KEY}/status`, 
             {
                 signal: AbortSignal.timeout(5000), //wait 5 sec for connection
             }

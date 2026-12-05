@@ -1,0 +1,13 @@
+name: Scheduled Rebuild
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"  #automatic rebuild every six hours
+  workflow_dispatch:       #lets you run rebuild manually
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        run: curl -fsS -X POST "${{ secrets.PAGES_DEPLOY_HOOK }}"

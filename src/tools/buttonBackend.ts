@@ -29,7 +29,7 @@ function getUserID(): string {
 export async function getButtonCount(): Promise<ButtonCounts>
 {
     const user = encodeURIComponent(getUserID());
-    const repsonse = await fetch(`https://portfolio-worker.guzinskinatan.workers.dev/clicks?user=${user}`);
+    const repsonse = await fetch(`${import.meta.env.PUBLIC_API_KEY}/clicks?user=${user}`);
     const buttonData = await repsonse.json();
 
     return buttonData;
@@ -41,7 +41,7 @@ export async function updateButtonCount(): Promise<ButtonCounts>
     const user = encodeURIComponent(getUserID());
 
     //send the post request and let the backend worker update the sql table value with the value = value + 1;
-    const response = await fetch(`https://portfolio-worker.guzinskinatan.workers.dev/clicks?user=${user}`, {
+    const response = await fetch(`${import.meta.env.PUBLIC_API_KEY}/clicks?user=${user}`, {
         method: 'POST'
     })
     const buttonData = await response.json();
